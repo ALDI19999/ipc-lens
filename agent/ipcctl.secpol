@@ -1,0 +1,68 @@
+# ipcctl.secpol — IPC Lens security policy for the /dev/ipcctl agent
+# (design §8.3). QNX 8.0 secpol policy source; compile with the SDP
+# host tool:  secpolcompile -o ipcctl.bin ipcctl.secpol
+#
+# Model: secpol compiles each type from a standard default ability
+# set plus the grants written here (verified against the compiled
+# blob's own dump, agent/logs/secpol-dump.txt). The discriminating
+# rules of this policy are exactly three:
+#
+#   allow_attach ipcctl_t /dev/ipcctl — only a process of type
+#                 ipcctl_t may provide that path (this rule is also
+#                 what makes secpolcompile emit the pathmgr attach
+#                 rules blob that secpolpush requires; a policy with
+#                 no allow_attach rule cannot be pushed at all —
+#                 measured: "policy has no pathmgr attach rules
+#                 blob"). Together with the PATHSPACE ability grant
+#                 below it gates resmgr_attach() at two layers.
+#   ipcctl_t      the agent: PATHSPACE allow (root) — the procmgr
+#                 ability to attach a path — on top of the default
+#                 set.
+#   bench_t       bench scenario clients: CHANNEL_CONNECT allow with
+#                 subrange (ipcctl_t) — may open the agent's channel.
+#   restricted_t  the negative-test subject: it receives NO
+#                 allow_attach rule and NO CHANNEL_CONNECT grant, so
+#                 under an enforced policy the kernel refuses both
+#                 its attach of /dev/ipcctl and its open of the
+#                 agent's channel, while bench_t's open succeeds.
+#
+# Ability-level least privilege for the agent itself (no spawn, no
+# fork, ...) is NOT expressed here — secpol's default set already
+# includes those abilities for every type. That layer is enforced
+# at runtime by the agent's own procmgr_ability() lock-down
+# (agent/ipcctl.c), proven on the live target by agent/ability_neg.c.
+#
+# Status (7 Des 2026, maximization stage): ENFORCED. The guest IFS
+# was rebuilt with this compiled policy at /proc/boot/secpol.bin and
+# the secpolpush utility alongside it; at test time secpolpush
+# installs the policy into procnto and the kernel then refuses
+# restricted_t's attach and connect while bench_t's connect
+# succeeds — proven on the live target, see
+# bench/logs/secpol-enforced.log. The procmgr_ability() lock-down
+# remains a second, independent layer, proven by
+# agent/ability_neg.c (spawn/fork -> EPERM, lock behaviourally
+# one-way).
+
+type ipcctl_t;
+type bench_t;
+type restricted_t;
+
+# Only ipcctl_t may provide the agent's path. This rule generates
+# the pathmgr attach rules blob secpolpush requires, and pins the
+# channel's type to ipcctl_t (channels take their owner's type).
+allow_attach ipcctl_t /dev/ipcctl;
+
+# The agent may attach its device path — its only privileged grant.
+allow ipcctl_t ipcctl_t:ability { pathspace };
+
+# Bench clients may connect to (open) the agent's channel.
+allow bench_t ipcctl_t:channel { connect };
+
+# restricted_t gets exactly one rule, and it buys nothing relevant:
+# secpolcompile only emits a usable PMR for a type that has at least
+# one allow rule (measured: `on -T restricted_t` answered "Security
+# type invalid" while the rule-less type existed only in the type
+# map). Granting fork — part of the standard set every defined type
+# receives — makes restricted_t a normal defined type that still
+# has NO allow_attach, NO pathspace and NO channel connect grant.
+allow restricted_t self:ability { fork };

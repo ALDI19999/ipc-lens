@@ -1,0 +1,10 @@
+S pid=1626139 prio=10 chid=1 fixed=0
+BENCH_INVERSION mode=inherit S=1626139 M=1626140,1626141 F=1626142,1626143 H=1626144
+M1 pid=1626140 prio=20: hogging 3000 ms
+M2 pid=1626141 prio=20: hogging 3000 ms
+H pid=1626144 prio=30: reply after 30815370 cycles
+M2 pid=1626141: done
+M1 pid=1626140: done
+H_BLOCK_CYCLES=30815370 H_BLOCK_SEC=0.021
+F1 pid=1626142: done
+F2 pid=1626143: done

@@ -1,0 +1,5 @@
+BENCH_DEADLOCK A=1249304 B=1249305
+A pid=1249304: sending kick to B pid=1249305
+B pid=1249305: waiting for kick on chid=1
+B: got kick seq=1; sending sub-request to A pid=1249304
+BENCH_DEADLOCK_FORMED A=1249304 B=1249305

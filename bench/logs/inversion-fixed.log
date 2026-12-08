@@ -1,0 +1,10 @@
+S pid=1429530 prio=10 chid=1 fixed=1
+BENCH_INVERSION mode=fixed S=1429530 M=1429531,1429532 F=1429533,1429534 H=1429535
+M1 pid=1429531 prio=20: hogging 3000 ms
+M2 pid=1429532 prio=20: hogging 3000 ms
+M1 pid=1429531: done
+M2 pid=1429532: done
+H pid=1429535 prio=30: reply after 3754696995 cycles
+H_BLOCK_CYCLES=3754696995 H_BLOCK_SEC=2.509
+F1 pid=1429533: done
+F2 pid=1429534: done

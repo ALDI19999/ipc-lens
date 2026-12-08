@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "trace_meta": {
+    "file": "aps.kev",
+    "sys_release": "8.0.0",
+    "cpu_num": 2,
+    "cycles_per_sec": 1496252716,
+    "timing_caveat": "offline_kernel_cycles_qemu_tcg"
+  },
+  "validation": {
+    "header_valid": true,
+    "event_count_walked": 63940,
+    "buffer_num_events_sum": 63940,
+    "buffer_crosscheck_ok": true,
+    "eof_aligned": true,
+    "invalid_class_count": 0
+  },
+  "edges": {
+    "total": 599,
+    "closed": 593,
+    "server_resolved": 596,
+    "server_resolved_backward": 4,
+    "unmatched_closers": 8
+  },
+  "detectors": {
+    "inversion_stats": {
+      "examined": 596,
+      "skipped_no_server_thread": 3,
+      "skipped_no_client_priority": 0,
+      "skipped_too_short": 0
+    },
+    "aps": {
+      "type": "aps_anomalies",
+      "status": "not_present",
+      "reason": "Measured negative: 0 APS events among 5044 SYSTEM-class events in this capture \u2014 the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.",
+      "census": {
+        "APS_NAME": 0,
+        "APS_BUDGETS": 0,
+        "APS_BNKR": 0,
+        "APS_PSTATS": 0,
+        "APS_OSTATS": 0,
+        "APS_INFO": 0,
+        "APS_JOIN": 0,
+        "APS_THREAD": 0,
+        "APS_PROCESS": 0
+      },
+      "system_events_total": 5044,
+      "aps_events_total": 0,
+      "findings": []
+    }
+  },
+  "findings": [],
+  "summary": {
+    "findings_total": 0,
+    "by_kind": {
+      "ipc_deadlock": 0,
+      "priority_inversion": 0,
+      "aps_anomaly": 0
+    },
+    "aps_status": "not_present",
+    "blocking_cycles_total": 0
+  }
+}

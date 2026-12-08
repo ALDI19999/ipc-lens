@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Compiled QNX target binaries — rebuild with agent/build.sh / bench/build.sh
+# inside a QNX SDP 8.0 environment.
+agent/bin/
+bench/bin/
+*.o

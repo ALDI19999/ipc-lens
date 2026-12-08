@@ -1,0 +1,8 @@
+crw-------  1 root root 0,   1 2026-12-06 20:50 /dev/ipcctl
+ipcctl: serving /dev/ipcctl (abilities_locked=1)
+--- agent status ---
+ipcctl: marks=2 begins=1 ends=1 chids=1 bad=0 abilities_locked=1
+chid 5 bench_server
+-rw-r--r--  1 root root 1259764 2026-12-06 20:50 /tmp/ipcctl.kev
+GUEST_RUN_IPCCTL_DONE
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.

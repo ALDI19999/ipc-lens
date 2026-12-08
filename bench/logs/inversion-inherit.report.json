@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "trace_meta": {
+    "file": "inversion-inherit.kev",
+    "sys_release": "8.0.0",
+    "cpu_num": 2,
+    "cycles_per_sec": 1496252716,
+    "timing_caveat": "offline_kernel_cycles_qemu_tcg"
+  },
+  "validation": {
+    "header_valid": true,
+    "event_count_walked": 67839,
+    "buffer_num_events_sum": 67839,
+    "buffer_crosscheck_ok": true,
+    "eof_aligned": true,
+    "invalid_class_count": 0
+  },
+  "edges": {
+    "total": 615,
+    "closed": 608,
+    "server_resolved": 610,
+    "server_resolved_backward": 4,
+    "unmatched_closers": 9
+  },
+  "detectors": {
+    "inversion_stats": {
+      "examined": 610,
+      "skipped_no_server_thread": 5,
+      "skipped_no_client_priority": 0,
+      "skipped_too_short": 0
+    },
+    "aps": {
+      "type": "aps_anomalies",
+      "status": "not_present",
+      "reason": "Measured negative: 0 APS events among 7567 SYSTEM-class events in this capture \u2014 the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.",
+      "census": {
+        "APS_NAME": 0,
+        "APS_BUDGETS": 0,
+        "APS_BNKR": 0,
+        "APS_PSTATS": 0,
+        "APS_OSTATS": 0,
+        "APS_INFO": 0,
+        "APS_JOIN": 0,
+        "APS_THREAD": 0,
+        "APS_PROCESS": 0
+      },
+      "system_events_total": 7567,
+      "aps_events_total": 0,
+      "findings": []
+    }
+  },
+  "findings": [
+    {
+      "id": "IPCLENS-PI-001",
+      "kind": "priority_inversion",
+      "severity": "high",
+      "confidence": "high",
+      "time_window": {
+        "start_cycles": null,
+        "end_cycles": null,
+        "start_index": 49379,
+        "end_index": 50030,
+        "duration_cycles": 726405,
+        "duration_sec_est": 0.000485,
+        "window_records": 651,
+        "clock_skew": false
+      },
+      "participants": [
+        {
+          "pid": 282642,
+          "tid": 7,
+          "role": "client_high",
+          "name": "usbdi_resmgr"
+        },
+        {
+          "pid": 1,
+          "tid": 14,
+          "role": "server",
+          "name": "proc_pool_thread"
+        },
+        {
+          "pid": 1609750,
+          "tid": 3,
+          "role": "hog_medium",
+          "name": "system/bin/tracelogger"
+        }
+      ],
+      "causal_chain": [
+        {
+          "from": "282642:7",
+          "to": "1:14",
+          "state": null,
+          "event_index": 49379
+        }
+      ],
+      "evidence_event_indices": [
+        49379,
+        50030
+      ],
+      "suspected_root_cause": "Server never ran at the client's priority while the client waited, and medium-priority work preempted it \u2014 the observable signature of disabled priority inheritance (e.g. _NTO_CHF_FIXED_PRIORITY). Channel creation flags are not carried in the trace stream, so the flag itself cannot be confirmed from the trace alone.",
+      "fixed_priority_suspect": true,
+      "client_priority": 21,
+      "server_base_priority": 5,
+      "server_max_priority_running": null,
+      "inheritance_observed": false,
+      "recommendation": {
+        "source": "rule_based_offline",
+        "action": "Restore priority inheritance on the server's channel: remove _NTO_CHF_FIXED_PRIORITY from ChannelCreate() (canonical one-line fix, design \u00a74.2). If the flag is absent, raise the server's base priority or bound the medium-priority work that preempts it.",
+        "patch_diff": "--- a/server.c\n+++ b/server.c\n@@ -1,1 +1,1 @@\n-    chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);\n+    chid = ChannelCreate(0);\n",
+        "verification_status": "unverified"
+      }
+    }
+  ],
+  "summary": {
+    "findings_total": 1,
+    "by_kind": {
+      "ipc_deadlock": 0,
+      "priority_inversion": 1,
+      "aps_anomaly": 0
+    },
+    "aps_status": "not_present",
+    "blocking_cycles_total": 726405
+  }
+}

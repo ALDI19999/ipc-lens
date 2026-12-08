@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IPC Lens swimlane — deadlock.kev</title>
+<style>body{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#222}text{font-size:10px}</style></head><body>
+<h3>IPC Lens swimlane — deadlock.kev</h3>
+<p>records 2..62309 &middot; 35 of 123 thread lanes (+91 omitted, busiest kept) &middot; 568 IPC arrows. X axis = tracelogger record index (causal order).</p>
+<svg width="1120" height="776" xmlns="http://www.w3.org/2000/svg">
+<line x1="210.0" y1="40" x2="210.0" y2="746" stroke="#ddd"/><text x="210.0" y="36">2</text>
+<line x1="388.8" y1="40" x2="388.8" y2="746" stroke="#ddd"/><text x="388.8" y="36">12463</text>
+<line x1="567.6" y1="40" x2="567.6" y2="746" stroke="#ddd"/><text x="567.6" y="36">24925</text>
+<line x1="746.4" y1="40" x2="746.4" y2="746" stroke="#ddd"/><text x="746.4" y="36">37386</text>
+<line x1="925.2" y1="40" x2="925.2" y2="746" stroke="#ddd"/><text x="925.2" y="36">49848</text>
+<line x1="1104.0" y1="40" x2="1104.0" y2="746" stroke="#ddd"/><text x="1104.0" y="36">62310</text>
+<text x="4" y="60">1249304:1 tmp/bench_deadlock</text>
+<rect x="440.9" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [16094..16118)</title></rect>
+<rect x="441.2" y="48" width="10.6" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [16118..16854)</title></rect>
+<rect x="451.8" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [16854..16857)</title></rect>
+<rect x="451.8" y="48" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock CREATE [16857..16863)</title></rect>
+<rect x="451.9" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [16863..16884)</title></rect>
+<rect x="452.2" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [16884..16915)</title></rect>
+<rect x="452.7" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [16915..16923)</title></rect>
+<rect x="452.8" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [16923..16947)</title></rect>
+<rect x="453.1" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [16947..16978)</title></rect>
+<rect x="453.6" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [16978..16986)</title></rect>
+<rect x="453.7" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [16986..17010)</title></rect>
+<rect x="454.0" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [17010..17041)</title></rect>
+<rect x="454.5" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [17041..17049)</title></rect>
+<rect x="454.6" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [17049..17073)</title></rect>
+<rect x="454.9" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [17073..17104)</title></rect>
+<rect x="455.4" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [17104..17125)</title></rect>
+<rect x="455.7" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [17125..17149)</title></rect>
+<rect x="456.0" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [17149..17164)</title></rect>
+<rect x="456.2" y="48" width="1.4" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [17164..17262)</title></rect>
+<rect x="457.6" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [17262..17292)</title></rect>
+<rect x="458.1" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [17292..17312)</title></rect>
+<rect x="458.4" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [17312..17319)</title></rect>
+<rect x="458.5" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [17319..17329)</title></rect>
+<rect x="458.6" y="48" width="7.3" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [17329..17841)</title></rect>
+<rect x="466.0" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [17841..17856)</title></rect>
+<rect x="466.2" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [17856..17898)</title></rect>
+<rect x="466.8" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [17898..17904)</title></rect>
+<rect x="466.9" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [17904..17916)</title></rect>
+<rect x="467.0" y="48" width="1.7" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock MUON_MUTEX [17916..18031)</title></rect>
+<rect x="468.7" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18031..18040)</title></rect>
+<rect x="468.8" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18040..18046)</title></rect>
+<rect x="468.9" y="48" width="2.1" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18046..18195)</title></rect>
+<rect x="471.0" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18195..18216)</title></rect>
+<rect x="471.3" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18216..18240)</title></rect>
+<rect x="471.7" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [18240..18271)</title></rect>
+<rect x="472.1" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18271..18278)</title></rect>
+<rect x="472.2" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18278..18301)</title></rect>
+<rect x="472.6" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [18301..18338)</title></rect>
+<rect x="473.1" y="48" width="4.9" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18338..18681)</title></rect>
+<rect x="478.0" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18681..18700)</title></rect>
+<rect x="478.3" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18700..18705)</title></rect>
+<rect x="478.4" y="48" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [18705..18771)</title></rect>
+<rect x="479.3" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18771..18776)</title></rect>
+<rect x="479.4" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18776..18782)</title></rect>
+<rect x="479.5" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18782..18784)</title></rect>
+<rect x="479.5" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18784..18792)</title></rect>
+<rect x="479.6" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18792..18798)</title></rect>
+<rect x="479.7" y="48" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock MUON_MUTEX [18798..18828)</title></rect>
+<rect x="480.1" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [18828..18836)</title></rect>
+<rect x="480.2" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [18836..18841)</title></rect>
+<rect x="480.3" y="48" width="5.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [18841..19188)</title></rect>
+<rect x="485.3" y="48" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock READY [19188..19211)</title></rect>
+<rect x="485.6" y="48" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock RUNNING [19211..19221)</title></rect>
+<rect x="485.8" y="48" width="1.0" height="15" fill="#e8a13a" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock SEND [19221..19230)</title></rect>
+<rect x="485.9" y="48" width="618.1" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249304:1 tmp/bench_deadlock REPLY [19230..62310)</title></rect>
+<text x="4" y="80">1249305:1 tmp/bench_deadlock</text>
+<rect x="459.7" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17408..17432)</title></rect>
+<rect x="460.1" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17432..17463)</title></rect>
+<rect x="460.5" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17463..17471)</title></rect>
+<rect x="460.6" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17471..17495)</title></rect>
+<rect x="461.0" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17495..17526)</title></rect>
+<rect x="461.4" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17526..17534)</title></rect>
+<rect x="461.6" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17534..17558)</title></rect>
+<rect x="461.9" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17558..17589)</title></rect>
+<rect x="462.3" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17589..17597)</title></rect>
+<rect x="462.5" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17597..17621)</title></rect>
+<rect x="462.8" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17621..17652)</title></rect>
+<rect x="463.2" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17652..17660)</title></rect>
+<rect x="463.4" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17660..17684)</title></rect>
+<rect x="463.7" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17684..17715)</title></rect>
+<rect x="464.1" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17715..17723)</title></rect>
+<rect x="464.3" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17723..17746)</title></rect>
+<rect x="464.6" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17746..17784)</title></rect>
+<rect x="465.1" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17784..17791)</title></rect>
+<rect x="465.2" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17791..17821)</title></rect>
+<rect x="465.7" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17821..17849)</title></rect>
+<rect x="466.1" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17849..17918)</title></rect>
+<rect x="467.1" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17918..17928)</title></rect>
+<rect x="467.2" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [17928..17948)</title></rect>
+<rect x="467.5" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [17948..17955)</title></rect>
+<rect x="467.6" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [17955..18000)</title></rect>
+<rect x="468.2" y="68" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock MUON_MUTEX [18000..18004)</title></rect>
+<rect x="468.3" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18004..18063)</title></rect>
+<rect x="469.1" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18063..18072)</title></rect>
+<rect x="469.3" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [18072..18079)</title></rect>
+<rect x="469.4" y="68" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock MUON_MUTEX [18079..18101)</title></rect>
+<rect x="469.7" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [18101..18106)</title></rect>
+<rect x="469.8" y="68" width="4.6" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [18106..18425)</title></rect>
+<rect x="474.3" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18425..18428)</title></rect>
+<rect x="474.4" y="68" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock CREATE [18428..18434)</title></rect>
+<rect x="474.5" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [18434..18455)</title></rect>
+<rect x="474.8" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [18455..18486)</title></rect>
+<rect x="475.2" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18486..18494)</title></rect>
+<rect x="475.3" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [18494..18518)</title></rect>
+<rect x="475.7" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [18518..18549)</title></rect>
+<rect x="476.1" y="68" width="2.6" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18549..18729)</title></rect>
+<rect x="478.7" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [18729..18734)</title></rect>
+<rect x="478.8" y="68" width="1.9" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [18734..18866)</title></rect>
+<rect x="480.7" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18866..18923)</title></rect>
+<rect x="481.5" y="68" width="4.3" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [18923..19223)</title></rect>
+<rect x="485.8" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [19223..19236)</title></rect>
+<rect x="486.0" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [19236..19242)</title></rect>
+<rect x="486.1" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [19242..19259)</title></rect>
+<rect x="486.3" y="68" width="1.0" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock REPLY [19259..19279)</title></rect>
+<rect x="486.6" y="68" width="1.0" height="15" fill="#bcd8c4" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock READY [19279..19286)</title></rect>
+<rect x="486.7" y="68" width="1.0" height="15" fill="#2e9e5b" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock RUNNING [19286..19300)</title></rect>
+<rect x="486.9" y="68" width="617.1" height="15" fill="#e8a13a" stroke="#999" stroke-width="0.3"><title>1249305:1 tmp/bench_deadlock SEND [19300..62310)</title></rect>
+<text x="4" y="100">1:9 proc_pool_thread</text>
+<rect x="210.9" y="88" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1:9 proc_pool_thread CREATE [67..72)</title></rect>
+<rect x="211.0" y="88" width="893.0" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>1:9 proc_pool_thread RECEIVE [72..62310)</title></rect>
+<text x="4" y="120">1:10 proc_pool_thread</text>
+<rect x="211.0" y="108" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1:10 proc_pool_thread CREATE [74..79)</title></rect>
+<rect x="211.1" y="108" width="892.9" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>1:10 proc_pool_thread RECEIVE [79..62310)</title></rect>
+<text x="4" y="140">1:11 proc_pool_thread</text>
+<rect x="211.1" y="128" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1:11 proc_pool_thread CREATE [81..86)</title></rect>
+<rect x="211.2" y="128" width="892.8" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>1:11 proc_pool_thread RECEIVE [86..62310)</title></rect>
+<text x="4" y="160">1:12 proc_pool_thread</text>
+<rect x="211.2" y="148" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1:12 proc_pool_thread CREATE [88..93)</title></rect>
+<rect x="211.3" y="148" width="892.7" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>1:12 proc_pool_thread RECEIVE [93..62310)</title></rect>
+<text x="4" y="180">1:13 proc_pool_thread</text>
+<rect x="211.3" y="168" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1:13 proc_pool_thread CREATE [95..100)</title></rect>
+<rect x="211.4" y="168" width="892.6" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>1:13 proc_pool_thread RECEIVE [100..62310)</title></rect>
+<text x="4" y="200">1:16 proc_pool_thread</text>
+<rect x="211.6" y="188" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>1:16 proc_pool_thread CREATE [116..121)</title></rect>
+<rect x="211.7" y="188" width="892.3" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>1:16 proc_pool_thread RECEIVE [121..62310)</title></rect>
+<text x="4" y="220">16387:1 proc/boot/slogger2</text>
+<rect x="212.0" y="208" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>16387:1 proc/boot/slogger2 CREATE [139..140)</title></rect>
+<rect x="212.0" y="208" width="892.0" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>16387:1 proc/boot/slogger2 RECEIVE [140..62310)</title></rect>
+<text x="4" y="240">28676:1 proc/boot/pci-server</text>
+<rect x="212.1" y="228" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>28676:1 proc/boot/pci-server CREATE [146..147)</title></rect>
+<rect x="212.1" y="228" width="891.9" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>28676:1 proc/boot/pci-server RECEIVE [147..62310)</title></rect>
+<text x="4" y="260">28676:2 proc/boot/pci-server</text>
+<rect x="212.1" y="248" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>28676:2 proc/boot/pci-server CREATE [149..150)</title></rect>
+<rect x="212.1" y="248" width="891.9" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>28676:2 proc/boot/pci-server RECEIVE [150..62310)</title></rect>
+<text x="4" y="280">28676:3 proc/boot/pci-server</text>
+<rect x="212.2" y="268" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>28676:3 proc/boot/pci-server CREATE [152..153)</title></rect>
+<rect x="212.2" y="268" width="891.8" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>28676:3 proc/boot/pci-server RECEIVE [153..62310)</title></rect>
+<text x="4" y="300">49157:1 proc/boot/devc-ser8250</text>
+<rect x="212.3" y="288" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>49157:1 proc/boot/devc-ser8250 CREATE [159..160)</title></rect>
+<rect x="212.3" y="288" width="891.7" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>49157:1 proc/boot/devc-ser8250 RECEIVE [160..62310)</title></rect>
+<text x="4" y="320">61446:2 fsys_resmgr</text>
+<rect x="212.6" y="308" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>61446:2 fsys_resmgr CREATE [181..185)</title></rect>
+<rect x="212.6" y="308" width="891.4" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>61446:2 fsys_resmgr RECEIVE [185..62310)</title></rect>
+<text x="4" y="340">61446:3 client_resmgr</text>
+<rect x="212.7" y="328" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>61446:3 client_resmgr CREATE [187..191)</title></rect>
+<rect x="212.7" y="328" width="891.3" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>61446:3 client_resmgr RECEIVE [191..62310)</title></rect>
+<text x="4" y="360">61446:4 fsys_resmgr</text>
+<rect x="212.7" y="348" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>61446:4 fsys_resmgr CREATE [193..197)</title></rect>
+<rect x="212.8" y="348" width="891.2" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>61446:4 fsys_resmgr RECEIVE [197..62310)</title></rect>
+<text x="4" y="380">57351:1 proc/boot/ksh</text>
+<rect x="212.9" y="368" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>57351:1 proc/boot/ksh CREATE [202..203)</title></rect>
+<rect x="212.9" y="368" width="891.1" height="15" fill="#d95f4b" stroke="#999" stroke-width="0.3"><title>57351:1 proc/boot/ksh REPLY [203..62310)</title></rect>
+<text x="4" y="400">65544:7 fsnotify_flusher</text>
+<rect x="213.4" y="388" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:7 fsnotify_flusher CREATE [242..247)</title></rect>
+<rect x="213.5" y="388" width="890.5" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:7 fsnotify_flusher RECEIVE [247..62310)</title></rect>
+<text x="4" y="420">65544:8 fsnotify_waiter</text>
+<rect x="213.5" y="408" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:8 fsnotify_waiter CREATE [249..253)</title></rect>
+<rect x="213.6" y="408" width="890.4" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:8 fsnotify_waiter RECEIVE [253..62310)</title></rect>
+<text x="4" y="440">65544:9 fsys_resmgr</text>
+<rect x="213.6" y="428" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:9 fsys_resmgr CREATE [255..259)</title></rect>
+<rect x="213.7" y="428" width="890.3" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:9 fsys_resmgr RECEIVE [259..62310)</title></rect>
+<text x="4" y="460">65544:10 fsys_resmgr</text>
+<rect x="213.7" y="448" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:10 fsys_resmgr CREATE [261..265)</title></rect>
+<rect x="213.8" y="448" width="890.2" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:10 fsys_resmgr RECEIVE [265..62310)</title></rect>
+<text x="4" y="480">65544:11 fsys_resmgr</text>
+<rect x="213.8" y="468" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:11 fsys_resmgr CREATE [267..271)</title></rect>
+<rect x="213.9" y="468" width="890.1" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:11 fsys_resmgr RECEIVE [271..62310)</title></rect>
+<text x="4" y="500">65544:12 fsys_resmgr</text>
+<rect x="213.9" y="488" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:12 fsys_resmgr CREATE [273..277)</title></rect>
+<rect x="213.9" y="488" width="890.1" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:12 fsys_resmgr RECEIVE [277..62310)</title></rect>
+<text x="4" y="520">65544:13 fsys_resmgr</text>
+<rect x="214.0" y="508" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>65544:13 fsys_resmgr CREATE [279..283)</title></rect>
+<rect x="214.0" y="508" width="890.0" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>65544:13 fsys_resmgr RECEIVE [283..62310)</title></rect>
+<text x="4" y="540">131081:3 Resmgr Thread</text>
+<rect x="214.7" y="528" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>131081:3 Resmgr Thread CREATE [327..331)</title></rect>
+<rect x="214.7" y="528" width="889.3" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>131081:3 Resmgr Thread RECEIVE [331..62310)</title></rect>
+<text x="4" y="560">131081:4 Seed Save Thread</text>
+<rect x="214.7" y="548" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>131081:4 Seed Save Thread CREATE [333..338)</title></rect>
+<rect x="214.8" y="548" width="889.2" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>131081:4 Seed Save Thread RECEIVE [338..62310)</title></rect>
+<text x="4" y="580">143370:2 system/bin/pipe</text>
+<rect x="214.9" y="568" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>143370:2 system/bin/pipe CREATE [346..347)</title></rect>
+<rect x="215.0" y="568" width="889.0" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>143370:2 system/bin/pipe RECEIVE [347..62310)</title></rect>
+<text x="4" y="600">143370:5 system/bin/pipe</text>
+<rect x="215.1" y="588" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>143370:5 system/bin/pipe CREATE [355..356)</title></rect>
+<rect x="215.1" y="588" width="888.9" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>143370:5 system/bin/pipe RECEIVE [356..62310)</title></rect>
+<text x="4" y="620">155659:1 system/bin/devc-pty</text>
+<rect x="215.2" y="608" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>155659:1 system/bin/devc-pty CREATE [362..363)</title></rect>
+<rect x="215.2" y="608" width="888.8" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>155659:1 system/bin/devc-pty RECEIVE [363..62310)</title></rect>
+<text x="4" y="640">159756:1 system/bin/dumper</text>
+<rect x="215.3" y="628" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>159756:1 system/bin/dumper CREATE [369..370)</title></rect>
+<rect x="215.3" y="628" width="888.7" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>159756:1 system/bin/dumper RECEIVE [370..62310)</title></rect>
+<text x="4" y="660">159756:2 system/bin/dumper</text>
+<rect x="215.3" y="648" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>159756:2 system/bin/dumper CREATE [372..373)</title></rect>
+<rect x="215.3" y="648" width="888.7" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>159756:2 system/bin/dumper RECEIVE [373..62310)</title></rect>
+<text x="4" y="680">163853:12 Giant taskq</text>
+<rect x="216.4" y="668" width="1.0" height="15" fill="#c9c9c9" stroke="#999" stroke-width="0.3"><title>163853:12 Giant taskq CREATE [448..452)</title></rect>
+<rect x="216.5" y="668" width="887.5" height="15" fill="#7f9fb8" stroke="#999" stroke-width="0.3"><title>163853:12 Giant taskq RECEIVE [452..62310)</title></rect>
+<text x="4" y="700">65544:* proc/boot/devb-eide (process)</text>
+<rect x="210.0" y="688" width="894.0" height="15" fill="#e4e0f0" stroke="#999" stroke-width="0.3"><title>65544:* proc/boot/devb-eide (process) PROCESS [0..62310)</title></rect>
+<text x="4" y="720">1249304:* tmp/bench_deadlock (process)</text>
+<rect x="210.0" y="708" width="894.0" height="15" fill="#e4e0f0" stroke="#999" stroke-width="0.3"><title>1249304:* tmp/bench_deadlock (process) PROCESS [0..62310)</title></rect>
+<text x="4" y="740">1249305:* tmp/bench_deadlock (process)</text>
+<rect x="210.0" y="728" width="894.0" height="15" fill="#e4e0f0" stroke="#999" stroke-width="0.3"><title>1249305:* tmp/bench_deadlock (process) PROCESS [0..62310)</title></rect>
+<line x1="478.3" y1="56" x2="478.3" y2="696" stroke="#c0392b" stroke-width="1"/><polygon points="475.3,692 481.3,692 478.3,696" fill="#c0392b"/>
+<line x1="480.3" y1="56" x2="480.3" y2="696" stroke="#c0392b" stroke-width="1"/><polygon points="477.3,692 483.3,692 480.3,696" fill="#c0392b"/>
+<line x1="485.7" y1="56" x2="485.7" y2="736" stroke="#c0392b" stroke-width="1"/><polygon points="482.7,732 488.7,732 485.7,736" fill="#c0392b"/>
+<line x1="486.9" y1="76" x2="486.9" y2="716" stroke="#c0392b" stroke-width="1"/><polygon points="483.9,712 489.9,712 486.9,716" fill="#c0392b"/>
+</svg>
+<p><span style="background:#2e9e5b;padding:1px 6px">RUNNING</span> <span style="background:#bcd8c4;padding:1px 6px">READY</span> <span style="background:#e8a13a;padding:1px 6px">SEND</span> <span style="background:#7f9fb8;padding:1px 6px">RECEIVE</span> <span style="background:#d95f4b;padding:1px 6px">REPLY</span> <span style="background:#444444;padding:1px 6px">DEAD</span> <span style="background:#e4e0f0;padding:1px 6px">PROCESS</span> red arrow = IPC block (SEND/REPLY)</p>
+</body></html>

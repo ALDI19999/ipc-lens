@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "IPC Lens",
+          "version": "1.0",
+          "rules": [
+            {
+              "id": "IPCLENS/deadlock",
+              "name": "IPC deadlock (wait-for cycle)",
+              "shortDescription": {
+                "text": "IPC deadlock (wait-for cycle)"
+              },
+              "fullDescription": {
+                "text": "IPC Lens deterministic detector finding: IPC deadlock (wait-for cycle)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "IPCLENS/priority-inversion",
+              "name": "Unbounded priority inversion",
+              "shortDescription": {
+                "text": "Unbounded priority inversion"
+              },
+              "fullDescription": {
+                "text": "IPC Lens deterministic detector finding: Unbounded priority inversion."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "IPCLENS/aps-bankruptcy",
+              "name": "APS partition bankruptcy (kernel APS_BNKR event)",
+              "shortDescription": {
+                "text": "APS partition bankruptcy (kernel APS_BNKR event)"
+              },
+              "fullDescription": {
+                "text": "IPC Lens deterministic detector finding: APS partition bankruptcy (kernel APS_BNKR event)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}

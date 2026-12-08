@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "IPC Lens",
+          "version": "1.0",
+          "rules": [
+            {
+              "id": "IPCLENS/deadlock",
+              "name": "IPC deadlock (wait-for cycle)",
+              "shortDescription": {
+                "text": "IPC deadlock (wait-for cycle)"
+              },
+              "fullDescription": {
+                "text": "IPC Lens deterministic detector finding: IPC deadlock (wait-for cycle)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "IPCLENS/priority-inversion",
+              "name": "Unbounded priority inversion",
+              "shortDescription": {
+                "text": "Unbounded priority inversion"
+              },
+              "fullDescription": {
+                "text": "IPC Lens deterministic detector finding: Unbounded priority inversion."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "IPCLENS/aps-bankruptcy",
+              "name": "APS partition bankruptcy (kernel APS_BNKR event)",
+              "shortDescription": {
+                "text": "APS partition bankruptcy (kernel APS_BNKR event)"
+              },
+              "fullDescription": {
+                "text": "IPC Lens deterministic detector finding: APS partition bankruptcy (kernel APS_BNKR event)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "IPCLENS/deadlock",
+          "level": "error",
+          "message": {
+            "text": "ipc_deadlock: 1249304:1 -> 1249305:*; 1249305:1 -> 1249304:*. Cyclic wait 1249304:* -> 1249304:1 -> 1249305:* -> 1249305:1 -> back to start: every member is blocked on the next and no member can proceed. The cycle edges overlap in the recorded stream and at least one member was still blocked at end of trace. Cycle level: process. Cycle closed at process level: at least one leg's server thread is not identifiable from the trace (the destination process never received the message, or never entered RECEIVE-blocked because the message was already queued), and every thread of that process observed in the capture was itself blocked at the time. The cycle is proven between processes; member threads are shown where the trace resolves them."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deadlock.kev"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "ipclensFindingId": "IPCLENS-DL-001"
+          },
+          "properties": {
+            "confidence": "medium",
+            "evidence_event_indices": [
+              19220,
+              19299
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

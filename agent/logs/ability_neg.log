@@ -1,0 +1,14 @@
+NEGTEST baseline spawn=OK fork=OK
+NEGTEST restrict rc=0/0
+NEGTEST restricted spawn=Operation not permitted(1) fork=Operation not permitted(1)
+NEGTEST reallow rc=0 errno=No error(0)
+NEGTEST verdict=FAIL
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+
+--- rerun with phase-4 behavioural probe ---
+NEGTEST baseline spawn=OK fork=OK
+NEGTEST restrict rc=0/0
+NEGTEST restricted spawn=Operation not permitted(1) fork=Operation not permitted(1)
+NEGTEST reallow rc=0 errno=Operation not permitted(1) post_reallow_spawn=Operation not permitted(1)
+NEGTEST lock_semantics=one-way (re-allow ineffective)
+NEGTEST verdict=PASS

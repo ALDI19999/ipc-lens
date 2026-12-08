@@ -1,0 +1,53 @@
+-------------------------------------------------
+SECPOL_BLOB_TYPE_MAP
+bench_t = 2
+default = 0
+ipcctl_t = 1
+restricted_t = 3
+-------------------------------------------------
+SECPOL_BLOB_PMR
+ipcctl_t  crc:15cd73a8
+    PATHSPACE allow root non-root inherit lock
+    SPAWN allow root non-root inherit lock
+    FORK allow root non-root inherit lock
+    PROT_EXEC allow root non-root inherit lock
+    PGRP allow root non-root inherit lock
+    MAP_FIXED allow root non-root inherit lock
+    RCONSTRAINT allow root non-root inherit lock
+    PUBLIC_CHANNEL allow root non-root inherit lock
+    RUNSTATE_BURST allow root non-root inherit lock
+    PROT_WRITE_AND_EXEC allow root non-root inherit lock
+    UNTRUSTED_EXEC allow root non-root inherit lock
+    SIGEV_THREAD allow root non-root inherit lock
+    EOL deny root non-root inherit lock
+bench_t  crc:1ffaa4ef
+    SPAWN allow root non-root inherit lock
+    FORK allow root non-root inherit lock
+    PROT_EXEC allow root non-root inherit lock
+    PGRP allow root non-root inherit lock
+    MAP_FIXED allow root non-root inherit lock
+    RCONSTRAINT allow root non-root inherit lock
+    PUBLIC_CHANNEL allow root non-root inherit lock
+    RUNSTATE_BURST allow root non-root inherit lock
+    PROT_WRITE_AND_EXEC allow root non-root inherit lock
+    CHANNEL_CONNECT allow root non-root inherit lock subrange 1-1 (ipcctl_t)
+    UNTRUSTED_EXEC allow root non-root inherit lock
+    SIGEV_THREAD allow root non-root inherit lock
+    EOL deny root non-root inherit lock
+restricted_t  crc:ec6a0be
+    SPAWN allow root non-root inherit lock
+    FORK allow root non-root inherit lock
+    PROT_EXEC allow root non-root inherit lock
+    PGRP allow root non-root inherit lock
+    MAP_FIXED allow root non-root inherit lock
+    RCONSTRAINT allow root non-root inherit lock
+    PUBLIC_CHANNEL allow root non-root inherit lock
+    RUNSTATE_BURST allow root non-root inherit lock
+    PROT_WRITE_AND_EXEC allow root non-root inherit lock
+    UNTRUSTED_EXEC allow root non-root inherit lock
+    SIGEV_THREAD allow root non-root inherit lock
+    EOL deny root non-root inherit lock
+-------------------------------------------------
+SECPOL_BLOB_PMA_RULES
+policy_id:ea798151  immutable
+allow_attach ipcctl_t /dev/ipcctl;

@@ -1,0 +1,53 @@
+=== SECPOL ENFORCEMENT TEST (guest) ===
+--- policy artifacts baked into the IFS ---
+-r--r--r--  1 root root   528 2026-12-06 21:22 /proc/boot/secpol.bin
+-r-xr-xr-x  1 root root 24576 2026-12-01 13:17 /proc/boot/secpolpush
+SECPOL_BLOB_TYPE_MAP: OK
+SECPOL_BLOB_PMR: OK
+SECPOL_BLOB_PMA_RULES: OK
+blobdump rc=0 lines=0
+--- phase 0: baseline, NO policy pushed ---
+ipcctl: serving /dev/ipcctl (abilities_locked=1)
+CLIENT label=baseline connect=OK
+CLIENT label=baseline write=OK cmd="MARK baseline-nopolicy"
+CLIENT label=baseline read=OK status: ipcctl: marks=2 begins=0 ends=0 chids=0 bad=0 abilities_locked=1
+baseline client rc=0
+--- phase 1: secpolpush ---
+secpolpush rc=0
+--- phase 2: agent under restricted_t (attach must fail) ---
+agent-under-restricted_t: exited rc=1
+ipcctl: resmgr_attach /dev/ipcctl: Operation not permitted
+/dev/ipcctl absent (attach denied, as the policy requires)
+--- phase 3: agent under ipcctl_t ---
+ipcctl: serving /dev/ipcctl (abilities_locked=1)
+crw-------  1 root root 0,   1 2026-12-06 21:23 /dev/ipcctl
+--- shell (type default) read attempt: the default connect
+    rule only covers default-type channels, so this must fail ---
+ipcctl: marks=1 begins=0 ends=0 chids=0 bad=0 abilities_locked=1
+shell cat rc=0
+--- phase 4: client under bench_t (grant) ---
+CLIENT label=allowed connect=OK
+CLIENT label=allowed write=OK cmd="MARK under-policy-bench"
+CLIENT label=allowed read=OK status: ipcctl: marks=2 begins=0 ends=0 chids=0 bad=0 abilities_locked=1
+bench_t client rc=0
+--- phase 5: client under restricted_t (no grant) ---
+CLIENT label=denied connect=FAIL errno=1 (Operation not permitted)
+restricted_t client rc=2
+--- phase 6: markers under enforced policy, traced ---
+CLIENT label=m1 connect=OK
+CLIENT label=m1 write=OK cmd="BEGIN secpol-enforced"
+CLIENT label=m1 read=OK status: ipcctl: marks=2 begins=1 ends=0 chids=0 bad=0 abilities_locked=1
+CLIENT label=m2 connect=OK
+CLIENT label=m2 write=OK cmd="MARK policy-active"
+CLIENT label=m2 read=OK status: ipcctl: marks=3 begins=1 ends=0 chids=0 bad=0 abilities_locked=1
+CLIENT label=m3 connect=OK
+CLIENT label=m3 write=OK cmd="END secpol-enforced"
+CLIENT label=m3 read=OK status: ipcctl: marks=3 begins=1 ends=1 chids=0 bad=0 abilities_locked=1
+-rw-r--r--  1 root root 1290964 2026-12-06 21:23 /tmp/secpol.kev
+(markers in this capture are read back on the host with the
+ SDP traceprinter and the IPC Lens parser)
+--- final agent status (via bench_t client) ---
+CLIENT label=final connect=OK
+CLIENT label=final write=OK cmd="MARK final-status"
+CLIENT label=final read=OK status: ipcctl: marks=4 begins=1 ends=1 chids=0 bad=0 abilities_locked=1
+SECPOL_TEST_DONE

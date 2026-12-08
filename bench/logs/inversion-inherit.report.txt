@@ -1,0 +1,42 @@
+IPC LENS — TRACE REPORT
+============================================================
+
+[1] Trace & validation
+  File:            inversion-inherit.kev
+  QNX release:     8.0.0
+  CPUs:            2
+  Cycles/sec:      1496252716
+  Records walked:  67839
+  BUFFER check:    OK (sum=67839)
+  EOF aligned:     yes
+  Invalid classes: 0
+  Timing caveat:   durations derive from kernel cycle counters of an offline capture (QEMU-TCG); they are relative before/after metrics, never real-time latency claims.
+  Wait-for edges:  615 (closed 608, server-resolved 610 [4 via backward window], unmatched closers 9)
+
+[2] Findings summary
+  ipc_deadlock:       0
+  priority_inversion: 1
+  aps_anomaly:        0 (APS evaluation: not_present; 0 APS events among 7567 SYSTEM events; census: all zero)
+  APS note: Measured negative: 0 APS events among 7567 SYSTEM-class events in this capture — the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.
+  Inversion detector: 610 edges examined, 5 skipped (server thread unresolved), 0 skipped (client priority unknown)
+  Total measurable blocking: 726405 cycles (findings with consistent timestamps only)
+
+[3] Causal chains
+  IPCLENS-PI-001 [priority_inversion] severity=high confidence=high
+    282642:7 -> 1:14 @record 49379
+    participant 282642:7 role=client_high 'usbdi_resmgr'
+    participant 1:14 role=server 'proc_pool_thread'
+    participant 1609750:3 role=hog_medium 'system/bin/tracelogger'
+    window: 726405 cycles (~0.000485 s, kernel cycles, QEMU-TCG caveat); 651 records
+    evidence records: [49379, 50030]
+    root cause: Server never ran at the client's priority while the client waited, and medium-priority work preempted it — the observable signature of disabled priority inheritance (e.g. _NTO_CHF_FIXED_PRIORITY). Channel creation flags are not carried in the trace stream, so the flag itself cannot be confirmed from the trace alone.
+
+[4] Recommendations & verification
+  IPCLENS-PI-001: Restore priority inheritance on the server's channel: remove _NTO_CHF_FIXED_PRIORITY from ChannelCreate() (canonical one-line fix, design §4.2). If the flag is absent, raise the server's base priority or bound the medium-priority work that preempts it.
+    source=rule_based_offline verification=unverified
+    patch template:
+      --- a/server.c
+      +++ b/server.c
+      @@ -1,1 +1,1 @@
+      -    chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);
+      +    chid = ChannelCreate(0);

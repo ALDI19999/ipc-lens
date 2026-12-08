@@ -1,0 +1,7 @@
+S pid=2015261 prio=15 chid=1 work=250ms
+BENCH_BOTTLENECK S=2015261 clients=2015262,2015263,2015264,2015265
+BENCH_BOTTLENECK S=2015261 clients=C1 pid=2015262: 3 requests done
+C2 pid=2015263: 3 requests done
+C3 pid=2015264: 3 requests done
+C4 pid=2015265: 3 requests done
+BENCH_BOTTLENECK_DONE

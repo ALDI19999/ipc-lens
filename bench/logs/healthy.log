@@ -1,0 +1,5 @@
+S pid=1830940 prio=10 chid=1
+BENCH_HEALTHY S=1830940 clients=1830941,1830942
+BENCH_HEALTHY S=1830940 clients=C1 pid=1830941: 20 exchanges done
+C2 pid=1830942: 20 exchanges done
+BENCH_HEALTHY_DONE

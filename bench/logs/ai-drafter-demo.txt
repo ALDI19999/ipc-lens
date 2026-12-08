@@ -1,0 +1,52 @@
+IPC LENS — TRACE REPORT
+============================================================
+
+[1] Trace & validation
+  File:            inversion-fixed.kev
+  QNX release:     8.0.0
+  CPUs:            2
+  Cycles/sec:      1496252716
+  Records walked:  66096
+  BUFFER check:    OK (sum=66096)
+  EOF aligned:     yes
+  Invalid classes: 0
+  Timing caveat:   durations derive from kernel cycle counters of an offline capture (QEMU-TCG); they are relative before/after metrics, never real-time latency claims.
+  Wait-for edges:  626 (closed 620, server-resolved 624 [5 via backward window], unmatched closers 10)
+
+[2] Findings summary
+  ipc_deadlock:       0
+  priority_inversion: 1
+  aps_anomaly:        0 (APS evaluation: not_present; 0 APS events among 4583 SYSTEM events; census: all zero)
+  APS note: Measured negative: 0 APS events among 4583 SYSTEM-class events in this capture — the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.
+  Inversion detector: 624 edges examined, 2 skipped (server thread unresolved), 0 skipped (client priority unknown)
+  Total measurable blocking: 3754282185 cycles (findings with consistent timestamps only)
+
+[3] Causal chains
+  IPCLENS-PI-001 [priority_inversion] severity=high confidence=high
+    1429535:1 -> 1429530:1 @record 31932
+    participant 1429535:1 role=client_high 'tmp/bench_inversion'
+    participant 1429530:1 role=server 'tmp/bench_inversion'
+    participant 1:9 role=hog_medium 'proc_pool_thread'
+    participant 1:14 role=hog_medium 'proc_pool_thread'
+    participant 1:15 role=hog_medium 'proc_pool_thread'
+    participant 65544:2 role=hog_medium 'eide_driver_thread'
+    participant 65544:6 role=hog_medium 'async_io'
+    participant 65544:14 role=hog_medium 'fsys_resmgr'
+    participant 65544:16 role=hog_medium 'fsys_resmgr'
+    participant 143370:2 role=hog_medium 'system/bin/pipe'
+    participant 143370:3 role=hog_medium 'system/bin/pipe'
+    participant 143370:4 role=hog_medium 'system/bin/pipe'
+    participant 143370:5 role=hog_medium 'system/bin/pipe'
+    participant 163853:15 role=hog_medium 'clock (0)'
+    participant 163853:16 role=hog_medium 'clock (1)'
+    participant 163853:23 role=hog_medium 'uma'
+    participant 163853:24 role=hog_medium 'proc death listener'
+    participant 1429531:1 role=hog_medium 'tmp/bench_inversion'
+    participant 1429532:1 role=hog_medium 'tmp/bench_inversion'
+    window: 3754282185 cycles (~2.509123 s, kernel cycles, QEMU-TCG caveat); 2494 records
+    evidence records: [31932, 34426]
+    root cause: Server never ran at the client's priority while the client waited, and medium-priority work preempted it — the observable signature of disabled priority inheritance (e.g. _NTO_CHF_FIXED_PRIORITY). Channel creation flags are not carried in the trace stream, so the flag itself cannot be confirmed from the trace alone.
+
+[4] Recommendations & verification
+  IPCLENS-PI-001: The kernel-trace evidence shows the server (pid 1429530) running at its base priority of 10 while a higher-priority client (30) waited, with medium-priority threads preempting it — the signature of disabled priority inheritance. However, QNX channel creation flags are not recorded in the trace stream, so the presence of _NTO_CHF_FIXED_PRIORITY cannot be confirmed from this evidence alone; the server process tmp/bench_inversion should be reviewed to remove the flag from its ChannelCreate() call, or to bound medium-priority work, to restore priority inheritance.
+    source=ai_drafted verification=unverified

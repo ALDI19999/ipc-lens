@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "trace_meta": {
+    "file": "inversion-fixed.kev",
+    "sys_release": "8.0.0",
+    "cpu_num": 2,
+    "cycles_per_sec": 1496252716,
+    "timing_caveat": "offline_kernel_cycles_qemu_tcg"
+  },
+  "validation": {
+    "header_valid": true,
+    "event_count_walked": 66096,
+    "buffer_num_events_sum": 66096,
+    "buffer_crosscheck_ok": true,
+    "eof_aligned": true,
+    "invalid_class_count": 0
+  },
+  "edges": {
+    "total": 626,
+    "closed": 620,
+    "server_resolved": 624,
+    "server_resolved_backward": 5,
+    "unmatched_closers": 10
+  },
+  "detectors": {
+    "inversion_stats": {
+      "examined": 624,
+      "skipped_no_server_thread": 2,
+      "skipped_no_client_priority": 0,
+      "skipped_too_short": 0
+    },
+    "aps": {
+      "type": "aps_anomalies",
+      "status": "not_present",
+      "reason": "Measured negative: 0 APS events among 4583 SYSTEM-class events in this capture \u2014 the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.",
+      "census": {
+        "APS_NAME": 0,
+        "APS_BUDGETS": 0,
+        "APS_BNKR": 0,
+        "APS_PSTATS": 0,
+        "APS_OSTATS": 0,
+        "APS_INFO": 0,
+        "APS_JOIN": 0,
+        "APS_THREAD": 0,
+        "APS_PROCESS": 0
+      },
+      "system_events_total": 4583,
+      "aps_events_total": 0,
+      "findings": []
+    }
+  },
+  "findings": [
+    {
+      "id": "IPCLENS-PI-001",
+      "kind": "priority_inversion",
+      "severity": "high",
+      "confidence": "high",
+      "time_window": {
+        "start_cycles": null,
+        "end_cycles": null,
+        "start_index": 31932,
+        "end_index": 34426,
+        "duration_cycles": 3754282185,
+        "duration_sec_est": 2.509123,
+        "window_records": 2494,
+        "clock_skew": false
+      },
+      "participants": [
+        {
+          "pid": 1429535,
+          "tid": 1,
+          "role": "client_high",
+          "name": "tmp/bench_inversion"
+        },
+        {
+          "pid": 1429530,
+          "tid": 1,
+          "role": "server",
+          "name": "tmp/bench_inversion"
+        },
+        {
+          "pid": 1,
+          "tid": 9,
+          "role": "hog_medium",
+          "name": "proc_pool_thread"
+        },
+        {
+          "pid": 1,
+          "tid": 14,
+          "role": "hog_medium",
+          "name": "proc_pool_thread"
+        },
+        {
+          "pid": 1,
+          "tid": 15,
+          "role": "hog_medium",
+          "name": "proc_pool_thread"
+        },
+        {
+          "pid": 65544,
+          "tid": 2,
+          "role": "hog_medium",
+          "name": "eide_driver_thread"
+        },
+        {
+          "pid": 65544,
+          "tid": 6,
+          "role": "hog_medium",
+          "name": "async_io"
+        },
+        {
+          "pid": 65544,
+          "tid": 14,
+          "role": "hog_medium",
+          "name": "fsys_resmgr"
+        },
+        {
+          "pid": 65544,
+          "tid": 16,
+          "role": "hog_medium",
+          "name": "fsys_resmgr"
+        },
+        {
+          "pid": 143370,
+          "tid": 2,
+          "role": "hog_medium",
+          "name": "system/bin/pipe"
+        },
+        {
+          "pid": 143370,
+          "tid": 3,
+          "role": "hog_medium",
+          "name": "system/bin/pipe"
+        },
+        {
+          "pid": 143370,
+          "tid": 4,
+          "role": "hog_medium",
+          "name": "system/bin/pipe"
+        },
+        {
+          "pid": 143370,
+          "tid": 5,
+          "role": "hog_medium",
+          "name": "system/bin/pipe"
+        },
+        {
+          "pid": 163853,
+          "tid": 15,
+          "role": "hog_medium",
+          "name": "clock (0)"
+        },
+        {
+          "pid": 163853,
+          "tid": 16,
+          "role": "hog_medium",
+          "name": "clock (1)"
+        },
+        {
+          "pid": 163853,
+          "tid": 23,
+          "role": "hog_medium",
+          "name": "uma"
+        },
+        {
+          "pid": 163853,
+          "tid": 24,
+          "role": "hog_medium",
+          "name": "proc death listener"
+        },
+        {
+          "pid": 1429531,
+          "tid": 1,
+          "role": "hog_medium",
+          "name": "tmp/bench_inversion"
+        },
+        {
+          "pid": 1429532,
+          "tid": 1,
+          "role": "hog_medium",
+          "name": "tmp/bench_inversion"
+        }
+      ],
+      "causal_chain": [
+        {
+          "from": "1429535:1",
+          "to": "1429530:1",
+          "state": null,
+          "event_index": 31932
+        }
+      ],
+      "evidence_event_indices": [
+        31932,
+        34426
+      ],
+      "suspected_root_cause": "Server never ran at the client's priority while the client waited, and medium-priority work preempted it \u2014 the observable signature of disabled priority inheritance (e.g. _NTO_CHF_FIXED_PRIORITY). Channel creation flags are not carried in the trace stream, so the flag itself cannot be confirmed from the trace alone.",
+      "fixed_priority_suspect": true,
+      "client_priority": 30,
+      "server_base_priority": 10,
+      "server_max_priority_running": 10,
+      "inheritance_observed": false,
+      "recommendation": {
+        "source": "rule_based_offline",
+        "action": "Restore priority inheritance on the server's channel: remove _NTO_CHF_FIXED_PRIORITY from ChannelCreate() (canonical one-line fix, design \u00a74.2). If the flag is absent, raise the server's base priority or bound the medium-priority work that preempts it.",
+        "patch_diff": "--- a/server.c\n+++ b/server.c\n@@ -1,1 +1,1 @@\n-    chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);\n+    chid = ChannelCreate(0);\n",
+        "verification_status": "unverified"
+      }
+    }
+  ],
+  "summary": {
+    "findings_total": 1,
+    "by_kind": {
+      "ipc_deadlock": 0,
+      "priority_inversion": 1,
+      "aps_anomaly": 0
+    },
+    "aps_status": "not_present",
+    "blocking_cycles_total": 3754282185
+  }
+}

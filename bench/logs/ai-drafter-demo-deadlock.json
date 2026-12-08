@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "trace_meta": {
+    "file": "deadlock.kev",
+    "sys_release": "8.0.0",
+    "cpu_num": 2,
+    "cycles_per_sec": 1496252716,
+    "timing_caveat": "offline_kernel_cycles_qemu_tcg"
+  },
+  "validation": {
+    "header_valid": true,
+    "event_count_walked": 62310,
+    "buffer_num_events_sum": 62310,
+    "buffer_crosscheck_ok": true,
+    "eof_aligned": true,
+    "invalid_class_count": 0
+  },
+  "edges": {
+    "total": 568,
+    "closed": 560,
+    "server_resolved": 564,
+    "server_resolved_backward": 4,
+    "unmatched_closers": 10
+  },
+  "detectors": {
+    "inversion_stats": {
+      "examined": 564,
+      "skipped_no_server_thread": 4,
+      "skipped_no_client_priority": 0,
+      "skipped_too_short": 0
+    },
+    "aps": {
+      "type": "aps_anomalies",
+      "status": "not_present",
+      "reason": "Measured negative: 0 APS events among 5175 SYSTEM-class events in this capture \u2014 the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.",
+      "census": {
+        "APS_NAME": 0,
+        "APS_BUDGETS": 0,
+        "APS_BNKR": 0,
+        "APS_PSTATS": 0,
+        "APS_OSTATS": 0,
+        "APS_INFO": 0,
+        "APS_JOIN": 0,
+        "APS_THREAD": 0,
+        "APS_PROCESS": 0
+      },
+      "system_events_total": 5175,
+      "aps_events_total": 0,
+      "findings": []
+    }
+  },
+  "findings": [
+    {
+      "id": "IPCLENS-DL-001",
+      "kind": "ipc_deadlock",
+      "severity": "critical",
+      "confidence": "medium",
+      "cycle_level": "process",
+      "time_window": {
+        "start_cycles": null,
+        "end_cycles": null,
+        "duration_cycles": 10122138795,
+        "duration_sec_est": 6.764993,
+        "window_records": 43011,
+        "clock_skew": false,
+        "unresolved_at_eof": true
+      },
+      "participants": [
+        {
+          "pid": 1249304,
+          "tid": null,
+          "role": "cycle_member",
+          "name": "tmp/bench_deadlock"
+        },
+        {
+          "pid": 1249304,
+          "tid": 1,
+          "role": "cycle_member",
+          "name": "tmp/bench_deadlock"
+        },
+        {
+          "pid": 1249305,
+          "tid": null,
+          "role": "cycle_member",
+          "name": "tmp/bench_deadlock"
+        },
+        {
+          "pid": 1249305,
+          "tid": 1,
+          "role": "cycle_member",
+          "name": "tmp/bench_deadlock"
+        }
+      ],
+      "causal_chain": [
+        {
+          "from": "1249304:1",
+          "to": "1249305:*",
+          "state": "REPLY-blocked",
+          "event_index": 19220
+        },
+        {
+          "from": "1249305:1",
+          "to": "1249304:*",
+          "state": "SEND-blocked",
+          "event_index": 19299
+        }
+      ],
+      "evidence_event_indices": [
+        19220,
+        19299
+      ],
+      "suspected_root_cause": "Cyclic wait 1249304:* -> 1249304:1 -> 1249305:* -> 1249305:1 -> back to start: every member is blocked on the next and no member can proceed. The cycle edges overlap in the recorded stream and at least one member was still blocked at end of trace. Cycle level: process. Cycle closed at process level: at least one leg's server thread is not identifiable from the trace (the destination process never received the message, or never entered RECEIVE-blocked because the message was already queued), and every thread of that process observed in the capture was itself blocked at the time. The cycle is proven between processes; member threads are shown where the trace resolves them.",
+      "recommendation": {
+        "source": "ai_drafted",
+        "action": "The trace reveals a cyclic IPC wait between tmp/bench_deadlock PID 1249304 (REPLY-blocked) and PID 1249305 (SEND-blocked); breaking this requires the server process to restructure its IPC path using timed sends or global message-ordering so no leg blocks indefinitely, though the trace does not resolve to specific source files, functions, or line numbers.",
+        "patch_diff": null,
+        "verification_status": "unverified",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "usage": {
+          "prompt_tokens": 917,
+          "completion_tokens": 2368,
+          "total_tokens": 3285
+        }
+      }
+    }
+  ],
+  "summary": {
+    "findings_total": 1,
+    "by_kind": {
+      "ipc_deadlock": 1,
+      "priority_inversion": 0,
+      "aps_anomaly": 0
+    },
+    "aps_status": "not_present",
+    "blocking_cycles_total": 10122138795
+  },
+  "drafter_stats": {
+    "ai_drafted": 1,
+    "fallback": 0,
+    "rule_based": 0
+  }
+}

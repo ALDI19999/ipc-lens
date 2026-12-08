@@ -1,0 +1,28 @@
+IPC LENS — TRACE REPORT
+============================================================
+
+[1] Trace & validation
+  File:            aps.kev
+  QNX release:     8.0.0
+  CPUs:            2
+  Cycles/sec:      1496252716
+  Records walked:  63940
+  BUFFER check:    OK (sum=63940)
+  EOF aligned:     yes
+  Invalid classes: 0
+  Timing caveat:   durations derive from kernel cycle counters of an offline capture (QEMU-TCG); they are relative before/after metrics, never real-time latency claims.
+  Wait-for edges:  599 (closed 593, server-resolved 596 [4 via backward window], unmatched closers 8)
+
+[2] Findings summary
+  ipc_deadlock:       0
+  priority_inversion: 0
+  aps_anomaly:        0 (APS evaluation: not_present; 0 APS events among 5044 SYSTEM events; census: all zero)
+  APS note: Measured negative: 0 APS events among 5044 SYSTEM-class events in this capture — the traced system ran no APS activity. On SDP 8.0 that is the only reachable state: the SDP ships no APS programming interface or utility (no sched_aps.h, no aps utility, no APS guide), so partitions cannot be configured on this target. This is a census result, not an unevaluated skip.
+  Inversion detector: 596 edges examined, 3 skipped (server thread unresolved), 0 skipped (client priority unknown)
+  Total measurable blocking: 0 cycles (findings with consistent timestamps only)
+
+[3] Causal chains
+  (no findings — detectors silent on this capture)
+
+[4] Recommendations & verification
+  (nothing to recommend — no findings)

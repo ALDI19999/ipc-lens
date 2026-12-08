@@ -1,0 +1,22 @@
+BENCH_APS pid=2306071: 20 bursts of 150ms burn / 150ms sleep
+BENCH_APS burst 1 done
+BENCH_APS burst 2 done
+BENCH_APS burst 3 done
+BENCH_APS burst 4 done
+BENCH_APS burst 5 done
+BENCH_APS burst 6 done
+BENCH_APS burst 7 done
+BENCH_APS burst 8 done
+BENCH_APS burst 9 done
+BENCH_APS burst 10 done
+BENCH_APS burst 11 done
+BENCH_APS burst 12 done
+BENCH_APS burst 13 done
+BENCH_APS burst 14 done
+BENCH_APS burst 15 done
+BENCH_APS burst 16 done
+BENCH_APS burst 17 done
+BENCH_APS burst 18 done
+BENCH_APS burst 19 done
+BENCH_APS burst 20 done
+BENCH_APS_DONE

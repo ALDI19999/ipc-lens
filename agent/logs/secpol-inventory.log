@@ -1,0 +1,6 @@
+secpol
+secpolmonitor
+/system/bin/secpolmonitor
+/system/bin/secpol
+INVENTORY_DONE
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.

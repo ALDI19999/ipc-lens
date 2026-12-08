@@ -47,3 +47,7 @@ swimlane:
 .PHONY: judge
 judge: test-host
 	@echo "JUDGE PATH OK: 117/117 assertions, genuine trace traces/first.kev"
+
+.PHONY: negative-control
+negative-control:
+	$(PYTHON) tests/test_negative_control.py

@@ -1,0 +1,40 @@
+{
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Sinkronkan 2 kalimat lama README & tambah jalur uji juri 15 detik",
+      "rubricCategory": "presentation_clarity",
+      "rubricWeight": 0.35,
+      "judgeImpact": 9,
+      "regressionRisk": 0,
+      "winLiftPct": 25,
+      "effortHours": 0.5,
+      "docOnly": true,
+      "rollbackCommit": "8ec4ef4"
+    },
+    {
+      "id": "T-02",
+      "title": "Pasang fallback tombol langsung saat renderer pihak ketiga 503",
+      "rubricCategory": "technical_reliability",
+      "rubricWeight": 0.35,
+      "judgeImpact": 10,
+      "regressionRisk": 2,
+      "winLiftPct": 35,
+      "effortHours": 1.0,
+      "docOnly": false,
+      "rollbackCommit": "8ec4ef4"
+    },
+    {
+      "id": "T-03",
+      "title": "Kejar celah minor 6% dengan refactor besar menjelang freeze",
+      "rubricCategory": "technical_reliability",
+      "rubricWeight": 0.15,
+      "judgeImpact": 4,
+      "regressionRisk": 8,
+      "winLiftPct": 6,
+      "effortHours": 3.0,
+      "docOnly": false,
+      "rollbackCommit": "8ec4ef4"
+    }
+  ]
+}

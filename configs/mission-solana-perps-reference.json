@@ -1,0 +1,54 @@
+{
+  "missionName": "Solana Perps — SolPerp Radar (Gold Reference Archive)",
+  "deadlineUtc": "2026-12-08T21:00:00Z",
+  "codeFreezeUtc": "2026-12-08T19:00:00Z",
+  "editFreezeUtc": "2026-12-08T20:45:00Z",
+  "rollbackCommit": "09215a3",
+  "rubricWeights": {
+    "onchain_engineering": 0.4,
+    "zero_friction_ux": 0.25,
+    "mainnet_proof_traction": 0.2,
+    "honesty_and_presentation": 0.15
+  },
+  "urls": [
+    {
+      "name": "Live Demo",
+      "url": "https://solperp-radar.vercel.app",
+      "expectedStatus": 200
+    },
+    {
+      "name": "Mainnet Alert Blink",
+      "url": "https://solperp-radar.vercel.app/alert",
+      "expectedStatus": 200
+    },
+    {
+      "name": "GitHub Repo",
+      "url": "https://github.com/ALDI19999/solperp-radar",
+      "expectedStatus": 200
+    },
+    {
+      "name": "YouTube v4",
+      "url": "https://www.youtube.com/watch?v=_WJ_ENbxyu0",
+      "expectedStatus": 200
+    }
+  ],
+  "sync": {
+    "requiredTokens": [
+      "85",
+      "4GiTgYRM2L8zP324kzEbpNYBkvnx4ufo74TuBtK1B8m3q9uD56cPariMX5xaFTcty3ZP5nY6kpxPGxikMfeUcuuj"
+    ],
+    "forbiddenTokens": [
+      "11/11 tests",
+      "TODO"
+    ],
+    "surfaces": []
+  },
+  "proofs": [
+    {
+      "name": "Verified Mainnet Human Memo Tx",
+      "type": "solana_tx",
+      "value": "4GiTgYRM2L8zP324kzEbpNYBkvnx4ufo74TuBtK1B8m3q9uD56cPariMX5xaFTcty3ZP5nY6kpxPGxikMfeUcuuj"
+    }
+  ],
+  "testCommand": null
+}

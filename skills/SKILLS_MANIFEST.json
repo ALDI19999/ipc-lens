@@ -1,0 +1,72 @@
+{
+  "package": "muse-sholeh-v2-maximal",
+  "version": "2.0.0",
+  "baselineScore": 60.8,
+  "targetScore": 100.0,
+  "skills": [
+    {
+      "id": "sholeh-01-autonomous-orchestrator",
+      "category": "Otonomi",
+      "baseline": 45,
+      "target": 100,
+      "path": "skills/sholeh-01-autonomous-orchestrator/SKILL.md",
+      "scripts": [
+        "scripts/heartbeat_scheduler.py",
+        "scripts/hitl_packet.py"
+      ]
+    },
+    {
+      "id": "sholeh-02-rubric-roi-strategist",
+      "category": "Penalaran",
+      "baseline": 60,
+      "target": 100,
+      "path": "skills/sholeh-02-rubric-roi-strategist/SKILL.md",
+      "scripts": [
+        "scripts/rubric_roi_gate.py"
+      ]
+    },
+    {
+      "id": "sholeh-03-zero-blind-verifier",
+      "category": "Verifikasi",
+      "baseline": 60,
+      "target": 100,
+      "path": "skills/sholeh-03-zero-blind-verifier/SKILL.md",
+      "scripts": [
+        "scripts/verify_all.py",
+        "scripts/verify-all.mjs"
+      ]
+    },
+    {
+      "id": "sholeh-04-regression-learner",
+      "category": "Belajar",
+      "baseline": 55,
+      "target": 100,
+      "path": "skills/sholeh-04-regression-learner/SKILL.md",
+      "scripts": [
+        "scripts/learn_regression.py"
+      ]
+    },
+    {
+      "id": "sholeh-05-no-receipt-no-claim",
+      "category": "Kejujuran",
+      "baseline": 70,
+      "target": 100,
+      "path": "skills/sholeh-05-no-receipt-no-claim/SKILL.md",
+      "scripts": [
+        "scripts/receipt_guard.py"
+      ]
+    },
+    {
+      "id": "sholeh-06-sniper-timelock-ops",
+      "category": "Kecepatan Genting",
+      "baseline": 75,
+      "target": 100,
+      "path": "skills/sholeh-06-sniper-timelock-ops/SKILL.md",
+      "scripts": [
+        "scripts/heartbeat_scheduler.py",
+        "hooks/pre-commit",
+        "hooks/pre-push"
+      ]
+    }
+  ]
+}

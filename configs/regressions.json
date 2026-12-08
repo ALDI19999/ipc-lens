@@ -1,0 +1,176 @@
+{
+  "version": "2.0.0",
+  "description": "Automated regression checks learned from real sprint failures. Executed by verify_all.py.",
+  "rules": [
+    {
+      "id": "REG-001",
+      "category": "Verifikasi",
+      "title": "Deteksi layanan pihak ketiga down (dial.to 503)",
+      "symptom": "Link eksternal mengembalikan 503 DEPLOYMENT_PAUSED",
+      "rule": "Pastikan seluruh link eksternal HTTP 200 dan punya fallback di UI sendiri",
+      "forbidRegex": "DEPLOYMENT_PAUSED",
+      "enabled": true
+    },
+    {
+      "id": "REG-002",
+      "category": "Verifikasi",
+      "title": "Placeholder TODO/TBD bocor ke dokumen publik",
+      "symptom": "Slot bukti atau teks placeholder tertinggal saat submit",
+      "rule": "Dilarang ada string TODO, TBD, atau <tempel ...> di README/Form/YouTube",
+      "forbidRegex": "\\b(TODO|TBD|FIXME)\\b|<tempel",
+      "enabled": true
+    },
+    {
+      "id": "REG-003",
+      "category": "Verifikasi",
+      "title": "URL localhost/devnet bocor ke narasi mainnet produksi",
+      "symptom": "Tautan localhost atau 127.0.0.1 terbawa ke teks submission publik",
+      "rule": "Bersihkan semua referensi localhost/127.0.0.1 dari form dan README publik",
+      "forbidRegex": "http://(localhost|127\\.0\\.0\\.1)",
+      "enabled": true
+    },
+    {
+      "id": "REG-004",
+      "category": "Verifikasi",
+      "title": "Raw signed tx (>300 char) salah tempel sebagai Solana Explorer tx link",
+      "symptom": "Bitget wallet mengembalikan string panjang >300 karakter di URL Explorer",
+      "rule": "Signature Solana di URL explorer wajib 80-96 karakter base58",
+      "forbidRegex": "explorer\\.solana\\.com/tx/[1-9A-HJ-NP-Za-km-z]{120,}",
+      "enabled": true
+    },
+    {
+      "id": "REG-005",
+      "category": "Kejujuran",
+      "title": "Klaim push/email palsu pada sistem on-chain only",
+      "symptom": "Menjanjikan fitur notifikasi yang tidak ada di produksi",
+      "rule": "Jangan pernah mengklaim fitur yang belum jalan; pisahkan tegas Live vs Roadmap",
+      "forbidRegex": "guaranteed instant push email delivery",
+      "enabled": true
+    },
+    {
+      "id": "REG-006",
+      "category": "Verifikasi",
+      "title": "Salah ketik rasio tes lama (11/11 vs angka tes final)",
+      "symptom": "Angka unit test di form tertinggal versi lama",
+      "rule": "Sinkronkan rasio tes di seluruh permukaan dengan output test runner terbaru",
+      "forbidRegex": "\\b11/11\\s+tests\\b",
+      "enabled": true
+    },
+    {
+      "id": "REG-007",
+      "category": "Kejujuran",
+      "title": "Tag internal [UNVERIFIED] tertinggal di teks submission publik",
+      "symptom": "Label internal belum dibereskan sebelum submit akhir",
+      "rule": "Seluruh item [UNVERIFIED] wajib diverifikasi sebelum final submit",
+      "forbidRegex": "\\[UNVERIFIED\\]",
+      "enabled": true
+    },
+    {
+      "id": "REG-008",
+      "category": "Verifikasi",
+      "title": "Private/broken GitHub placeholder",
+      "symptom": "Link repo masih menggunakan placeholder username/repo",
+      "rule": "Gunakan URL repositori publik asli yang lolos HTTP 200 incognito",
+      "forbidRegex": "github\\.com/username/repo",
+      "enabled": true
+    },
+    {
+      "id": "REG-009",
+      "category": "Otonomi",
+      "title": "Peringatan akun/kanal buntu tanpa fallback",
+      "symptom": "Berhenti bekerja karena 1 kanal distribusi terblokir",
+      "rule": "Wajib auto-pivot ke minimal 2 kanal alternatif sebelum melapor",
+      "forbidRegex": null,
+      "enabled": true
+    },
+    {
+      "id": "REG-010",
+      "category": "Kecepatan Genting",
+      "title": "Kunci deadline ganda UTC dan WIB",
+      "symptom": "Salah jadwal karena lupa konversi UTC+7",
+      "rule": "Seluruh deadline wajib ISO-8601 UTC berakhiran Z dan ditampilkan ganda ke WIB",
+      "forbidRegex": null,
+      "enabled": true
+    },
+    {
+      "id": "REG-013",
+      "category": "Verifikasi",
+      "title": "VM karantina .git/hooks",
+      "symptom": "Runtime VM memindahkan .git/hooks ke hooks.untrusted.* sehingga pre-commit/pre-push tidak pernah jalan",
+      "rule": "Semua commit/push wajib lewat scripts/safe_git.py yang menjalankan logika freeze + receipt GO sebelum git asli",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T21:12:41Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-014",
+      "category": "Verifikasi",
+      "title": "Devpost 403 ke urllib",
+      "symptom": "Devpost/Cloudflare memblokir fingerprint urllib 403 padahal curl HTTP 200",
+      "rule": "verify_all wajib curl fallback tanpa menurunkan expectedStatus HTTP 200",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T21:12:41Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-015",
+      "category": "Otonomi",
+      "title": "Anti false-HITL",
+      "symptom": "Tugas dilempar ke HITL padahal sesi/API lokal belum diuji (kasus deskripsi YouTube Crowd Call)",
+      "rule": "DILARANG masuk hitl_packet sebelum membuktikan sesi/API/kredensial lokal tidak tersedia atau terblokir 4 syarat Hard-Human-Only; teks siap salin wajib tercetak di chat",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T21:19:51Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-016",
+      "category": "Otonomi",
+      "title": "Anti VM-reset push remote",
+      "symptom": "Commit GO hanya lokal hilang saat VM reset, config Forge /tmp lenyap",
+      "rule": "Setiap commit lulus GO wajib langsung push remote via safe_git; memori v2.1 wajib backup remote",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T21:21:52Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-017",
+      "category": "Otonomi",
+      "title": "Timebox blocker auto-pivot",
+      "symptom": "Menunggu pasif egress ecosystem.atlassian.com HTTP 000 permanen",
+      "rule": "Blocker >60 menit wajib diagnosis dan auto-pivot keluar VM mis GitHub Actions forge deploy",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T21:34:59Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-018",
+      "category": "Otonomi",
+      "title": "Secret CI coba sendiri dulu",
+      "symptom": "Melempar setup secret GitHub ke HITL padahal CLI lokal tersedia",
+      "rule": "Sebelum HITL setup secret wajib coba CLI/API lokal sendiri dan dilarang membocorkan nilai secret ke output",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T21:40:38Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-019",
+      "category": "Keamanan",
+      "title": "Token jangan lewat chat",
+      "symptom": "PAT ditempel chat kena auto-revoke secret scanner HTTP 401",
+      "rule": "Dilarang minta manusia tempel PAT/API token di chat; arahkan simpan langsung GitHub Secrets UI dan picu CI lewat SSH git push",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T22:16:20Z",
+      "enabled": true
+    },
+    {
+      "id": "REG-020",
+      "category": "Otonomi",
+      "title": "Browser pivot sebelum HITL",
+      "symptom": "CLI gagal langsung HITL padahal browser Web UI bisa",
+      "rule": "Hierarki wajib CLI API SSH lalu Browser Web UI sesi sendiri lalu HITL terakhir hanya tembok fisik OTP KYC signing akun beda",
+      "forbidRegex": null,
+      "addedUtc": "2026-12-08T22:20:28Z",
+      "enabled": true
+    }
+  ]
+}

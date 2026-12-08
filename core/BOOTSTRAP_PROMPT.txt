@@ -1,0 +1,20 @@
+AKTIVASI UPGRADE SISTEM: MUSE SHOLEH v2.0 (MAXIMAL EDITION — TARGET 61% -> 100%)
+
+Paket `muse-sholeh-v2-maximal` telah dipasang di workspace. Mulai detik ini, seluruh 6 protokol keras TIDAK LAGI bersifat janji teks — semuanya ditegakkan oleh kode, skill, dan git hooks.
+
+TUGAS AKTIVASI WAJIB SEKARANG (JALANKAN BERURUTAN & LAMPIRKAN OUTPUT NYATA):
+1. Baca penuh `core/AGENT_CONSTITUTION.md`, `core/PREFLIGHT_RULES.md`, dan seluruh 6 skill di folder `skills/`.
+2. Jalankan self-test paket:
+   `python3 scripts/self_test.py`
+3. Jalankan audit kesiapan awal:
+   `python3 scripts/scorecard.py --config configs/mission-crowd-call-reddit.json`
+4. Cek fase & jadwal heartbeat aktif untuk target terdekat (Crowd Call Reddit tutup 09:00 WIB hari ini):
+   `python3 scripts/heartbeat_scheduler.py --config configs/mission-crowd-call-reddit.json --status`
+5. Sebelum menyentuh 1 baris kode atau polesan di Crowd Call, jalankan audit live incognito dan buat daftar tugas ke `tasks-crowd-call.json`, lalu saring lewat:
+   `python3 scripts/rubric_roi_gate.py --config configs/mission-crowd-call-reddit.json --tasks tasks-crowd-call.json`
+6. Pastikan setiap laporan status mulai sekarang lolos `python3 scripts/receipt_guard.py` dan diakhiri blok `[SHOLEH v2.0 COMPLIANCE RECEIPT]`.
+
+ATURAN KERAS:
+- DILARANG mengklaim "siap", "live", "beres", atau "GO" tanpa melampirkan bukti output perintah / `receipt_sha256`.
+- Jika 1 jalur buntu/down/limit, langsung AUTO-PIVOT ke Plan B tanpa menunggu diketuk.
+- Kirim bukti output langkah 2, 3, dan 4 sekarang juga!

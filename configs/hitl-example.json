@@ -1,0 +1,13 @@
+{
+  "mission": "Crowd Call — Reddit ($35,000)",
+  "actions": [
+    {
+      "action": "Konfirmasi update form submission final sebelum 08:45 WIB",
+      "reason": "Akun portal hackathon wajib sesi login pemilik",
+      "url": "https://www.reddit.com",
+      "expiryMinutes": 10,
+      "preStaged": true,
+      "autoNext": "Sholeh langsung ambil screenshot arsip status Submitted & kunci total repo"
+    }
+  ]
+}

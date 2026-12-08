@@ -1,4 +1,12 @@
-# JUDGES.md — IPC Lens in 2 minutes
+# JUDGES.md — IPC Lens in 60 seconds
+
+```sh
+make judge
+```
+
+One command: full 117/117 assertion suite on the genuine trace, ending with `JUDGE PATH OK`. No SDP, no license, no API key.
+
+## The 2-minute version
 
 ## The one command that verifies the main claim
 

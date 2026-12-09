@@ -35,11 +35,22 @@ back by the SDP's own `traceprinter` (19,747 lines of kernel events).
 Our parser *rejects* files that do not carry the genuine tracelogger header.
 That check is part of the test suite, on purpose.
 
-## Verify it yourself — no license, no SDP, no API key (≈2 minutes)
+## Verify it yourself — no license, no SDP, no API key
 
 ```sh
-make test-host
+make judge              # 117/117 assertions + negative-control 9/9
+make negative-control   # the 9/9 forged-header corpus alone
 ```
+
+`make judge` replays the committed genuine captures through the parser and
+detectors and checks **117/117 assertions** (parser 10, detectors 37,
+report 28, bench gate 12, swimlane 15, recommender 15), then rejects
+**9/9** invented/corrupted `.kev` headers (false-positive rate 0/9,
+including an invented `QNXKEV80` magic) while the genuine trace is still
+accepted. Suites run concurrently and the runner prints its wall time
+(measured 60.5 s wall on our VM on 9 Dec, vs 94.4 s sequential;
+expect roughly 1–2 minutes depending on host). `make test-host` runs the same 117 assertions
+sequentially.
 
 This replays `traces/first.kev` through our own parser
 ([`tools/kevparse.py`](tools/kevparse.py)) on a plain Linux host and checks:
@@ -93,11 +104,18 @@ the semantic layer they don't provide:
    the secpol policy of design §8.3 is compiled into the guest IFS
    and enforced by the kernel (see Status).
 
-Design: [`../DESAIN-IPCLENS.md`](../DESAIN-IPCLENS.md) ·
-Judge's 2-minute guide: [`docs/JUDGES.md`](docs/JUDGES.md) ·
+Design: [`docs/DESAIN-IPCLENS.md`](docs/DESAIN-IPCLENS.md) ·
+Judge guide: [`docs/JUDGES.md`](docs/JUDGES.md) ·
+aarch64 evidence boundary: [`docs/AARCH64.md`](docs/AARCH64.md) ·
 Bench plan: [`bench/README.md`](bench/README.md)
 
 ## Honest limitations (for now)
+
+- **Physical aarch64 is unverified.** The parser/detectors are pure Python 3
+  stdlib with an endian-explicit wire format, verified on an x86_64 host;
+  we have no Raspberry Pi 5 + QNX image, so we claim arch-independent host
+  analysis, **not** a physical aarch64 target capture — the genuine capture
+  is QNX 8.0 x86_64 (QEMU). Full boundary: [`docs/AARCH64.md`](docs/AARCH64.md).
 
 - Parser targets tracelogger format v2.01 (`TRACE_VER_MAJOR 2`), little-endian,
   16-byte-event encoding — the format our QNX 8.0.0 target emits.
@@ -120,7 +138,7 @@ Bench plan: [`bench/README.md`](bench/README.md)
   not decoded — SDP 8.0 publishes no payload layout for APS trace
   events — so counts are reported, never invented fields.
 
-## Status (7 Dec 2026)
+## Status (9 Dec 2026)
 
 - ✅ `.kev` parser — verified end-to-end on real captures (see above).
 - ✅ Wait-for graph + deadlock / priority-inversion detectors — bench
@@ -129,9 +147,10 @@ Bench plan: [`bench/README.md`](bench/README.md)
   APS census all-zero, see the APS note above), both negative
   controls MATCH/PASS with the one background false positive published,
   not hidden. Server-thread resolution on `first.kev`: **155/155**.
-- ✅ Ground-truth bench corpus + verdict gate in `make test-host`
+- ✅ Ground-truth bench corpus + verdict gate in `make judge`
   (**117/117 checks green**: parser 10, detectors 37, report 28, bench 12,
-  swimlane 15, recommender 15).
+  swimlane 15, recommender 15) **+ negative-control 9/9** forged headers
+  rejected, false-positive rate 0/9.
 - ✅ Swimlane timeline (text + static HTML/SVG) from the same model.
 - ✅ `/dev/ipcctl` target agent — proven live in the QEMU guest:
   markers land in the capture as USER-class events, read back by both

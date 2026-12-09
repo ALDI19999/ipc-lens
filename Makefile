@@ -43,10 +43,12 @@ threads:
 swimlane:
 	$(PYTHON) src/swimlane.py $(TRACE) $(if $(HTML),--html $(HTML)) $(if $(FOCUS),--focus)
 
-# Judge 60-second path (QNX-03): full assertion suite + one-line evidence.
+# Judge path: full 117/117 assertion suite + negative-control 9/9, suites
+# run concurrently (identical assertions to sequential `make test-host`).
+# Measured 94.4s sequential, 60.5s parallel wall (VM, 9 Dec 2026).
 .PHONY: judge
-judge: test-host
-	@echo "JUDGE PATH OK: 117/117 assertions, genuine trace traces/first.kev"
+judge:
+	$(PYTHON) tests/run_judge.py
 
 .PHONY: negative-control
 negative-control:

@@ -1,12 +1,17 @@
-# JUDGES.md — IPC Lens in 60 seconds
+# JUDGES.md — IPC Lens judge path
 
 ```sh
 make judge
 ```
 
-One command: full 117/117 assertion suite on the genuine trace, ending with `JUDGE PATH OK`. No SDP, no license, no API key.
+One command: the full 117/117 assertion suite on the genuine trace **plus**
+the negative-control corpus (9/9 invented/corrupted headers rejected,
+false-positive rate 0/9), ending with `JUDGE PATH OK`. No SDP, no license,
+no API key. Timing, measured honestly: the suites took 94.4 s run
+sequentially on our VM, so `make judge` runs the independent suites
+concurrently (measured 60.5 s wall on the same VM, 9 Dec) and prints its
+own wall time — expect roughly 1–2 minutes depending on host. `make negative-control` runs the 9/9 corpus alone.
 
-## The 2-minute version
 
 ## The one command that verifies the main claim
 

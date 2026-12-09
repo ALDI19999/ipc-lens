@@ -27,6 +27,17 @@ walked, ending exactly at EOF, `CONTROL:BUFFER` cross-check matching to
 the event), and every bench verdict below is re-derived from the
 committed captures, not copied from a table.
 
+## Criterion map (Stage Two, equal weight)
+
+| Criterion | Evidence in this repo |
+|---|---|
+| Technological Implementation | Genuine QNX 8.0 `tracelogger` captures only; from-scratch `.kev` parser ending exactly at EOF (19,578 events); Tarjan SCC deadlock + `_NTO_CHF_FIXED_PRIORITY` inversion detectors; `make judge` 117/117 + negative-control 9/9; `/dev/ipcctl` resource-manager agent and enforced secpol on the live guest |
+| Design | One judge command (`make judge`, no SDP/license/API key); swimlane timeline (text + static HTML/SVG); deterministic patch recommendation with an explicit verified/not-verified gate |
+| Potential Impact | Works on any QNX 8.0 application from its kernel trace alone — no target code changes — answering who waits on whom, for how long, and whether a fix measurably dropped blocking (3,754,282,185 → 726,405 kernel cycles on the bench pair) |
+| Innovation & AI Creativity | Deterministic detector is the only source of findings; AI is confined to drafting patch recommendations behind the same interface (offline rule templates ship in the CLI), and a fix counts as verified only when the re-captured trace proves blocking dropped |
+| QNX-specific bonus | Native message passing reconstruction, resource manager (`/dev/ipcctl`), microkernel wait-for graph, least-privilege abilities lock-down, and kernel-enforced security policy |
+
+
 ## Bench verdicts — final (7 Dec 2026)
 
 Ground-truth bench (design §7): four fault classes + two negative

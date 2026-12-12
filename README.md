@@ -7,6 +7,34 @@ entirely on genuine `tracelogger` captures.
 *QNX Global Hackathon — Developer Tooling & Host Tools. Solo project by
 ALDI FERDIANSYAH.*
 
+> **For judges — the whole claim in 20 seconds.** Every trace in this
+> repository is a genuine QNX 8.0 `tracelogger` capture (x86_64 target
+> under QEMU; no synthetic fixtures), and one command re-derives the
+> headline numbers from those captures on a plain Linux host — no SDP,
+> no license, no API key:
+>
+> ```sh
+> make judge   # 117/117 assertions + negative-control 9/9, JUDGE PATH OK
+> ```
+>
+> 117/117 assertions (parser 10, detectors 37, report 28, bench gate 12,
+> swimlane 15, recommender 15), then 9/9 invented or corrupted `.kev`
+> headers rejected (false-positive rate 0/9) while the genuine trace is
+> still accepted. Measured 60.5 s wall on our VM (9 Dec; expect roughly
+> 1–2 minutes depending on host). The from-scratch parser walks 19,578
+> events ending exactly at EOF; the deterministic detectors are the only
+> source of findings, and a patch counts as verified only when a
+> re-captured trace proves blocking dropped (3,754,282,185 → 726,405
+> kernel cycles on the bench pair). The `/dev/ipcctl` agent and the
+> kernel-enforced security policy were proven on the live QEMU guest;
+> physical aarch64 is explicitly unverified — see
+> [`docs/AARCH64.md`](docs/AARCH64.md).
+>
+> **Video:** https://youtu.be/WUQoM-ZNzoo ·
+> **Criterion map (Stage Two, equal weight):**
+> [`docs/JUDGES.md`](docs/JUDGES.md#criterion-map-stage-two-equal-weight) ·
+> **Bench verdicts and honesty notes:** same file, right below the map.
+
 ---
 
 ## First, the evidence: every trace in this repository is real

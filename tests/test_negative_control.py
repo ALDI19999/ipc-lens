@@ -40,6 +40,6 @@ for name, data in cases.items():
 
 # Positive control: genuine trace still parses.
 kf = parse(TRACE)
-print(f"[PASS] genuine first.kev accepted, events={len(kf.events) if hasattr(kf,'events') else 'ok'}")
+print(f"[OK] genuine first.kev accepted, events={len(kf.events) if hasattr(kf,'events') else 'ok'}")
 print(f"NEGATIVE CONTROL: {rejected}/{len(cases)} rejected, false-positive rate {len(cases)-rejected}/{len(cases)}")
 sys.exit(0 if rejected == len(cases) else 1)

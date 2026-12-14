@@ -1,7 +1,8 @@
 # IPC Lens
 
 **Deterministic IPC analysis for real QNX 8.0 kernel traces** — deadlock
-detection, priority-inversion analysis, and a verified patch loop, built
+detection, priority-inversion analysis, and a patch loop with a
+deterministic verification gate, built
 entirely on genuine `tracelogger` captures.
 
 *QNX Global Hackathon — Developer Tooling & Host Tools. Solo project by
@@ -24,8 +25,12 @@ ALDI FERDIANSYAH.*
 > 1–2 minutes depending on host). The from-scratch parser walks 19,578
 > events ending exactly at EOF; the deterministic detectors are the only
 > source of findings, and a patch counts as verified only when a
-> re-captured trace proves blocking dropped (3,754,282,185 → 726,405
-> kernel cycles on the bench pair). The `/dev/ipcctl` agent and the
+> re-captured trace shows the findings gone **and** blocking dropped.
+> On the bench pair blocking fell 3,754,282,185 → 726,405 kernel cycles
+> and the labelled edge went silent, but one background inversion
+> finding remained (findings 1 → 1), so the gate correctly withholds
+> "verified" there — published in
+> `bench/logs/verification-fixed-vs-inherit.txt`, not hidden. The `/dev/ipcctl` agent and the
 > kernel-enforced security policy were proven on the live QEMU guest;
 > physical aarch64 is explicitly unverified — see
 > [`docs/AARCH64.md`](docs/AARCH64.md).
@@ -70,6 +75,12 @@ That check is part of the test suite, on purpose.
 make judge              # 117/117 assertions + negative-control 9/9
 make negative-control   # the 9/9 forged-header corpus alone
 ```
+
+Synthetic model graphs and a local stub HTTP server exist only inside
+unit tests (`tests/test_detect.py`, `tests/test_recommend.py`) to test
+detector/recommender logic; they are never trace evidence — every
+`.kev` file in this repository is a genuine capture, and the
+negative-control corpus proves invented headers are rejected.
 
 `make judge` replays the committed genuine captures through the parser and
 detectors and checks **117/117 assertions** (parser 10, detectors 37,
@@ -119,9 +130,11 @@ the semantic layer they don't provide:
    OpenAI-compatible endpoint; demonstrated live against Nemotron on the
    bench findings, falling back to the offline templates with an
    explicit label); the patch is applied, a new trace is captured, and
-   the before/after diff is verified deterministically. A recommendation
-   only counts as *verified* when measured blocking actually drops
-   (§6 gate in `src/report.py`).
+   the before/after diff is checked deterministically. A recommendation
+   only counts as *verified* when the after-trace shows the findings
+   gone and measured blocking dropped (§6 gate in `src/report.py`);
+   the bench pair meets the blocking half only (see judge summary), so
+   it is reported as not verified.
 5. **Show it**: a thread-state swimlane timeline (`make swimlane`, design
    §8.1) renders every thread's RUNNING/READY/blocked segments plus the
    IPC dependency arrows — the deadlock pair and the inversion window are

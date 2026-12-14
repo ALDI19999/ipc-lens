@@ -32,7 +32,8 @@ def main():
 
     # 1. Genuine tracelogger header (this is the authenticity claim).
     header = parse_header(blob)
-    check("genuine TRACE_HEADER_BEGIN header", True)
+    check("genuine TRACE_HEADER_BEGIN header",
+          header.data_offset > 0 and bool(header.fields))
     check("trace is from QNX 8.0.0",
           header.fields.get("TRACE_SYSNAME") == "QNX"
           and header.fields.get("TRACE_SYS_RELEASE") == "8.0.0",

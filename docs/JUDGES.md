@@ -33,8 +33,8 @@ committed captures, not copied from a table.
 |---|---|
 | Technological Implementation | Genuine QNX 8.0 `tracelogger` captures only; from-scratch `.kev` parser ending exactly at EOF (19,578 events); Tarjan SCC deadlock + `_NTO_CHF_FIXED_PRIORITY` inversion detectors; `make judge` 117/117 + negative-control 9/9; `/dev/ipcctl` resource-manager agent and enforced secpol on the live guest |
 | Design | One judge command (`make judge`, no SDP/license/API key); swimlane timeline (text + static HTML/SVG); deterministic patch recommendation with an explicit verified/not-verified gate |
-| Potential Impact | Works on any QNX 8.0 application from its kernel trace alone — no target code changes — answering who waits on whom, for how long, and whether a fix measurably dropped blocking (3,754,282,185 → 726,405 kernel cycles on the bench pair) |
-| Innovation & AI Creativity | Deterministic detector is the only source of findings; AI is confined to drafting patch recommendations behind the same interface (offline rule templates ship in the CLI), and a fix counts as verified only when the re-captured trace proves blocking dropped |
+| Potential Impact | Works on any QNX 8.0 application from its kernel trace alone — no target code changes — answering who waits on whom, for how long, and whether a fix measurably dropped blocking (3,754,282,185 → 726,405 kernel cycles on the bench pair; findings stayed 1 → 1 there, so the gate withholds "verified" — see honesty notes) |
+| Innovation & AI Creativity | Deterministic detector is the only source of findings; AI is confined to drafting patch recommendations behind the same interface (offline rule templates ship in the CLI), and a fix counts as verified only when the re-captured trace shows findings gone and blocking dropped |
 | QNX-specific bonus | Native message passing reconstruction, resource manager (`/dev/ipcctl`), microkernel wait-for graph, least-privilege abilities lock-down, and kernel-enforced security policy |
 
 
@@ -71,7 +71,11 @@ capture with 4–5 via the backward window each — full table in
 - The before/after verification pair (`bench/logs/
   verification-fixed-vs-inherit.txt`): removing
   `_NTO_CHF_FIXED_PRIORITY` cut the measured block from
-  3,754,282,185 to 726,405 kernel cycles on the labelled edge.
+  3,754,282,185 to 726,405 kernel cycles and silenced the labelled
+  edge, but total findings stayed 1 → 1 (the Neg-2 background
+  finding), so the §6 gate — findings gone **and** blocking down —
+  reports `findings resolved: NO`. We publish that verdict instead
+  of calling the bench pair a verified patch.
 
 ## What to look at
 

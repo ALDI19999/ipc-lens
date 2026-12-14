@@ -37,12 +37,21 @@ def main():
     failed = 0
     for (name, _path, count), (_n, rc, elapsed, out, err) in zip(SUITES, results):
         last = (out.strip().splitlines() or [""])[-1]
-        status = "OK " if rc == 0 else "FAIL"
-        if rc != 0:
+        # Count the checks the suite actually printed; a suite that
+        # silently drops assertions must fail here, not inherit the
+        # headline count.
+        passed = sum(1 for ln in out.splitlines() if ln.startswith("[PASS]"))
+        failed_checks = sum(1 for ln in out.splitlines() if ln.startswith("[FAIL]"))
+        count_ok = passed == count and failed_checks == 0
+        status = "OK " if rc == 0 and count_ok else "FAIL"
+        if rc != 0 or not count_ok:
             failed += 1
             print(out)
             print(err, file=sys.stderr)
-        print(f"[{status}] {name}: {count} checks, {elapsed:.1f}s — {last}")
+            if not count_ok:
+                print(f"COUNT MISMATCH {name}: printed {passed} [PASS] / "
+                      f"{failed_checks} [FAIL], expected {count} [PASS] / 0 [FAIL]")
+        print(f"[{status}] {name}: {passed}/{count} checks printed, {elapsed:.1f}s — {last}")
     total = time.time() - start
     if failed:
         print(f"JUDGE PATH FAILED: {failed} suite(s) failed in {total:.1f}s")

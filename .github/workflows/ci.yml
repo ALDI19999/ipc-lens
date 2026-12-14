@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Judge path (117/117 assertions + negative-control 9/9)
+      - name: Judge path (117/117 assertions + negative-control 13/13)
         run: make judge

@@ -2,7 +2,7 @@
 - Parser/detectors: pure Python 3 stdlib, zero native dependencies.
 - Wire format is endian-explicit: `struct.Struct("<IIII")` (little-endian
   16-byte records), so host CPU architecture cannot change parse results.
-- Verified on x86_64 host: 117/117 assertions + negative-control 9/9.
+- Verified on x86_64 host: 117/117 assertions + negative-control 13/13.
 - Physical aarch64 (Raspberry Pi 5 + QNX image): [UNVERIFIED] — no Pi
   hardware in this workspace; qemu-aarch64 not installed in the VM.
   Claim boundary: we claim arch-independent host analysis, NOT a

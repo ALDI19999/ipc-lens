@@ -43,7 +43,7 @@ threads:
 swimlane:
 	$(PYTHON) src/swimlane.py $(TRACE) $(if $(HTML),--html $(HTML)) $(if $(FOCUS),--focus)
 
-# Judge path: full 117/117 assertion suite + negative-control 9/9, suites
+# Judge path: full 117/117 assertion suite + negative-control 13/13, suites
 # run concurrently (identical assertions to sequential `make test-host`).
 # Measured 94.4s sequential, 60.5s parallel wall (VM, 9 Dec 2026).
 .PHONY: judge

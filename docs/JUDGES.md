@@ -5,12 +5,14 @@ make judge
 ```
 
 One command: the full 117/117 assertion suite on the genuine trace **plus**
-the negative-control corpus (9/9 invented/corrupted headers rejected,
-false-positive rate 0/9), ending with `JUDGE PATH OK`. No SDP, no license,
+the negative-control corpus (13/13 invented/corrupted files rejected
+or caught by the EOF/BUFFER invariants, false-positive rate 0/13),
+ending with `JUDGE PATH OK`. No SDP, no license,
 no API key. Timing, measured honestly: the suites took 94.4 s run
 sequentially on our VM, so `make judge` runs the independent suites
 concurrently (measured 60.5 s wall on the same VM, 9 Dec) and prints its
-own wall time — expect roughly 1–2 minutes depending on host. `make negative-control` runs the 9/9 corpus alone.
+own wall time — expect roughly 1–2 minutes depending on host.
+`make negative-control` runs the 13/13 corpus alone.
 
 
 ## The one command that verifies the main claim
@@ -31,7 +33,7 @@ committed captures, not copied from a table.
 
 | Criterion | Evidence in this repo |
 |---|---|
-| Technological Implementation | Genuine QNX 8.0 `tracelogger` captures only; from-scratch `.kev` parser ending exactly at EOF (19,578 events); Tarjan SCC deadlock + `_NTO_CHF_FIXED_PRIORITY` inversion detectors; `make judge` 117/117 + negative-control 9/9; `/dev/ipcctl` resource-manager agent and enforced secpol on the live guest |
+| Technological Implementation | Genuine QNX 8.0 `tracelogger` captures only; from-scratch `.kev` parser ending exactly at EOF (19,578 events); Tarjan SCC deadlock + `_NTO_CHF_FIXED_PRIORITY` inversion detectors; `make judge` 117/117 + negative-control 13/13; `/dev/ipcctl` resource-manager agent and enforced secpol on the live guest |
 | Design | One judge command (`make judge`, no SDP/license/API key); swimlane timeline (text + static HTML/SVG); deterministic patch recommendation with an explicit verified/not-verified gate |
 | Potential Impact | Works on any QNX 8.0 application from its kernel trace alone — no target code changes — answering who waits on whom, for how long, and whether a fix measurably dropped blocking (3,754,282,185 → 726,405 kernel cycles on the bench pair; findings stayed 1 → 1 there, so the gate withholds "verified" — see honesty notes) |
 | Innovation & AI Creativity | Deterministic detector is the only source of findings; AI is confined to drafting patch recommendations behind the same interface (offline rule templates ship in the CLI), and a fix counts as verified only when the re-captured trace shows findings gone and blocking dropped |

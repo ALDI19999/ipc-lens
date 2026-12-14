@@ -281,7 +281,10 @@ def parse_header(blob: bytes) -> KevHeader:
     end = blob.find(HEADER_END)
     if end < 0:
         raise KevFormatError("truncated .kev header: TRACE_HEADER_END not found")
-    text = blob[len(HEADER_BEGIN):end].decode("ascii")
+    try:
+        text = blob[len(HEADER_BEGIN):end].decode("ascii")
+    except UnicodeDecodeError as exc:
+        raise KevFormatError("non-ASCII .kev header") from exc
     # Header grammar: KEY::VALUE concatenated with NO separator — each value
     # runs directly into the next key. Keys are the fixed keyword set from
     # sys/trace.h (_TRACE_HEADER_KEYWORDS) plus TRACE_TRACELOGGER_ARGS, so
@@ -306,6 +309,35 @@ def parse_header(blob: bytes) -> KevHeader:
         vstart = pos + len(key) + 2
         vend = hits[i + 1][0] if i + 1 < len(hits) else len(text)
         fields[key] = text[vstart:vend].strip()
+    # Format gate: the fields this parser relies on must be present and
+    # consistent with the one format it implements (tracelogger v2.x,
+    # little-endian, 16-byte events). Other formats are rejected here,
+    # not silently misread. This is a format check, not cryptographic
+    # proof of origin; SYS_RELEASE/MACHINE are required to be present
+    # but are not pinned to our capture's values.
+    def require(key, ok, want):
+        if not ok:
+            raise KevFormatError(
+                f"unsupported .kev header: {key}={fields.get(key)!r}, want {want}")
+
+    require("TRACE_VER_MAJOR", fields.get("TRACE_VER_MAJOR") == "2", "'2'")
+    require("TRACE_LITTLE_ENDIAN",
+            fields.get("TRACE_LITTLE_ENDIAN") == "TRUE"
+            and fields.get("TRACE_BIG_ENDIAN") != "TRUE"
+            and fields.get("TRACE_MIDDLE_ENDIAN") != "TRUE",
+            "little-endian TRUE")
+    require("TRACE_ENCODING",
+            fields.get("TRACE_ENCODING") == "16 byte events",
+            "'16 byte events'")
+    require("TRACE_SYSNAME", fields.get("TRACE_SYSNAME") == "QNX", "'QNX'")
+    for key in ("TRACE_SYS_RELEASE", "TRACE_MACHINE"):
+        require(key, bool(fields.get(key)), "present")
+    for key, positive in (("TRACE_SYSPAGE_LEN", False),
+                          ("TRACE_CYCLES_PER_SEC", True),
+                          ("TRACE_CPU_NUM", True)):
+        val = fields.get(key, "")
+        require(key, val.isdigit() and (not positive or int(val) > 0),
+                "positive integer" if positive else "non-negative integer")
     header_end = end + len(HEADER_END)
     return KevHeader(fields=fields, data_offset=header_end)
 

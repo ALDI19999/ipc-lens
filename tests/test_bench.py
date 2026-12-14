@@ -12,7 +12,7 @@ Harness pid maps are in bench/logs/*.log:
   inversion-inherit.log: S=1626139 H=1626144 (inheritance active)
   healthy.log:           S=1830940, 2 clients, 20 clean exchanges
   bottleneck.log:        S=2015261, 4 clients x 3 requests, no cycle
-  aps.log:               burst workload; APS is design-level for v1
+  aps.log:               burst workload; APS census measured negative
 
 Expected verdicts (build-logs/ipc-lens-benchfix-7des.md):
   A  inversion-fixed   MATCH  inversion finding on the labelled H->S edge

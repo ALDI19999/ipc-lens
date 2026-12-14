@@ -1,9 +1,10 @@
-# Video narration script — IPC Lens demo v2 (docs/demo-v2.mp4)
+# Video narration script — IPC Lens demo (superseded cut)
 
-For Boy to record over the moving cut (or to re-record the video with
-voice). The video itself is silent; the narration below is timed to its
-segments. Total video 1:42 (101.8 s). Keep the read unhurried — the
-numbers below are the verified ones; do not improvise new figures.
+The published demo is the narrated v3 video:
+https://youtu.be/ffTMYV-NOTY (timestamp guide in `README.md`).
+The script below is the earlier v2 narration (`docs/demo-v2.mp4`,
+1:42), kept as a record of the numbers used; the v3 cut follows the
+same segment order with the bench-gate segment added.
 
 ## 0:00–0:05 — Title
 "IPC Lens. Deterministic deadlock and priority-inversion analysis for
@@ -29,7 +30,7 @@ deterministic detector stays the only source of findings."
 1. (0:48) "Every trace in the repository is a genuine tracelogger
    capture — the header is the kernel's own, and the SHA-256 is
    published."
-2. (0:55) "On the healthy capture: a hundred and fifty-five of a
+2. (0:55) "On the reference capture: a hundred and fifty-five of a
    hundred and fifty-five server threads resolved, zero findings."
 3. (1:02) "The bench verdicts are re-derived from the committed
    captures by a permanent regression gate — not a screenshot."
@@ -45,12 +46,3 @@ deterministic detector stays the only source of findings."
 "Verify everything yourself: `make test-host`. One hundred and
 seventeen of one hundred and seventeen."
 
----
-
-## Recording notes (for Boy)
-- Record the voice in one take over the silent cut; the timings above
-  have slack built in.
-- Upload to the "mas aldie" YouTube channel, then swap the video link on
-  the Devpost submission (edit window open until 16 Dec 2026 02:00 WIB).
-- The current Devpost video is https://youtu.be/b8fSVWbRrcE (2:33,
-  static slides). The new cut is docs/demo-v2.mp4 (1:42, moving).

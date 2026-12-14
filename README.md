@@ -15,12 +15,14 @@ ALDI FERDIANSYAH.*
 > no license, no API key:
 >
 > ```sh
-> make judge   # 117/117 assertions + negative-control 9/9, JUDGE PATH OK
+> git clone https://github.com/ALDI19999/ipc-lens.git && cd ipc-lens
+> make judge   # 117/117 assertions + negative-control 13/13, JUDGE PATH OK
 > ```
 >
 > 117/117 assertions (parser 10, detectors 37, report 28, bench gate 12,
-> swimlane 15, recommender 15), then 9/9 invented or corrupted `.kev`
-> headers rejected (false-positive rate 0/9) while the genuine trace is
+> swimlane 15, recommender 15), then 13/13 invented or corrupted `.kev`
+> files rejected or caught by the EOF/BUFFER invariants
+> (false-positive rate 0/13) while the genuine trace is
 > still accepted. Measured 60.5 s wall on our VM (9 Dec; expect roughly
 > 1–2 minutes depending on host). The from-scratch parser walks 19,578
 > events ending exactly at EOF; the deterministic detectors are the only
@@ -40,6 +42,9 @@ ALDI FERDIANSYAH.*
 > [`docs/JUDGES.md`](docs/JUDGES.md#criterion-map-stage-two-equal-weight) ·
 > **Bench verdicts and honesty notes:** same file, right below the map.
 > **Video guide:** [0:05](https://youtu.be/ffTMYV-NOTY?t=5) `make test-host`, 117/117 on the genuine captures · [0:16](https://youtu.be/ffTMYV-NOTY?t=16) inversion report · [0:36](https://youtu.be/ffTMYV-NOTY?t=36) AI drafter (recommendation only; the deterministic detector stays the only source of findings) · [0:48](https://youtu.be/ffTMYV-NOTY?t=48) trace authenticity · [1:02](https://youtu.be/ffTMYV-NOTY?t=62) bench verdict gate · [1:09](https://youtu.be/ffTMYV-NOTY?t=69) deadlock + swimlane · [1:23](https://youtu.be/ffTMYV-NOTY?t=83) on-target markers · [1:30](https://youtu.be/ffTMYV-NOTY?t=90) secpol enforced by the kernel.
+> **Gallery:** [`docs/gallery/`](docs/gallery/) — the 7 stills from the
+> video (trace authenticity, bench verdicts, deadlock, swimlane, agent
+> markers, secpol), each re-derivable by the commands above.
 
 ---
 
@@ -72,9 +77,19 @@ That check is part of the test suite, on purpose.
 ## Verify it yourself — no license, no SDP, no API key
 
 ```sh
-make judge              # 117/117 assertions + negative-control 9/9
-make negative-control   # the 9/9 forged-header corpus alone
+git clone https://github.com/ALDI19999/ipc-lens.git && cd ipc-lens
+make judge              # 117/117 assertions + negative-control 13/13
+make negative-control   # the 13/13 forged/corrupted corpus alone
 ```
+
+Prerequisites: `make` and Python 3 (stdlib only; CI runs 3.12 on
+Ubuntu — see `.github/workflows/ci.yml`). No pip installs.
+
+Honesty boundary: the header check is a *format* gate, not cryptographic
+proof of origin — a copied ASCII header cannot be distinguished by any
+parser. Provenance of the committed captures rests on the published
+SHA-256, the EOF/`CONTROL:BUFFER` invariants, and the SDP
+`traceprinter` cross-check, not on the header alone.
 
 Synthetic model graphs and a local stub HTTP server exist only inside
 unit tests (`tests/test_detect.py`, `tests/test_recommend.py`) to test
@@ -85,9 +100,13 @@ negative-control corpus proves invented headers are rejected.
 `make judge` replays the committed genuine captures through the parser and
 detectors and checks **117/117 assertions** (parser 10, detectors 37,
 report 28, bench gate 12, swimlane 15, recommender 15), then rejects
-**9/9** invented/corrupted `.kev` headers (false-positive rate 0/9,
-including an invented `QNXKEV80` magic) while the genuine trace is still
-accepted. Suites run concurrently and the runner prints its wall time
+**13/13** invented/corrupted `.kev` files (false-positive rate 0/13,
+including an invented `QNXKEV80` magic and tampered version/endian/
+encoding/syspage-length header fields) while the genuine trace is still
+accepted. Corrupted-event cases are caught by the EOF/`CONTROL:BUFFER`
+invariants rather than the header check, and the corpus prints which
+mechanism caught each case. Suites run concurrently and the runner
+prints its wall time
 (measured 60.5 s wall on our VM on 9 Dec, vs 94.4 s sequential;
 expect roughly 1–2 minutes depending on host). `make test-host` runs the same 117 assertions
 sequentially.
@@ -180,7 +199,7 @@ Bench plan: [`bench/README.md`](bench/README.md)
   not decoded — SDP 8.0 publishes no payload layout for APS trace
   events — so counts are reported, never invented fields.
 
-## Status (9 Dec 2026)
+## Status (14 Dec 2026)
 
 - ✅ `.kev` parser — verified end-to-end on real captures (see above).
 - ✅ Wait-for graph + deadlock / priority-inversion detectors — bench
@@ -191,8 +210,9 @@ Bench plan: [`bench/README.md`](bench/README.md)
   not hidden. Server-thread resolution on `first.kev`: **155/155**.
 - ✅ Ground-truth bench corpus + verdict gate in `make judge`
   (**117/117 checks green**: parser 10, detectors 37, report 28, bench 12,
-  swimlane 15, recommender 15) **+ negative-control 9/9** forged headers
-  rejected, false-positive rate 0/9.
+  swimlane 15, recommender 15) **+ negative-control 13/13**
+  forged/corrupted files rejected or invariant-caught,
+  false-positive rate 0/13.
 - ✅ Swimlane timeline (text + static HTML/SVG) from the same model.
 - ✅ `/dev/ipcctl` target agent — proven live in the QEMU guest:
   markers land in the capture as USER-class events, read back by both

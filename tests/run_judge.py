@@ -17,7 +17,7 @@ SUITES = [
     ("bench gate", "tests/test_bench.py", 12),
     ("swimlane", "tests/test_swimlane.py", 15),
     ("recommender", "tests/test_recommend.py", 15),
-    ("negative-control", "tests/test_negative_control.py", 9),
+    ("negative-control", "tests/test_negative_control.py", 13),
 ]
 
 
@@ -57,8 +57,9 @@ def main():
         print(f"JUDGE PATH FAILED: {failed} suite(s) failed in {total:.1f}s")
         return 1
     print(
-        "JUDGE PATH OK: 117/117 assertions + negative-control 9/9 rejected "
-        f"(false-positive rate 0/9), genuine trace traces/first.kev, {total:.1f}s wall"
+        "JUDGE PATH OK: 117/117 assertions + negative-control 13/13 "
+        f"rejected/invariant-caught (false-positive rate 0/13), "
+        f"genuine trace traces/first.kev, {total:.1f}s wall"
     )
     return 0
 

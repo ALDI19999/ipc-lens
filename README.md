@@ -30,10 +30,11 @@ ALDI FERDIANSYAH.*
 > physical aarch64 is explicitly unverified — see
 > [`docs/AARCH64.md`](docs/AARCH64.md).
 >
-> **Video:** https://youtu.be/WUQoM-ZNzoo ·
+> **Video:** https://youtu.be/ffTMYV-NOTY ·
 > **Criterion map (Stage Two, equal weight):**
 > [`docs/JUDGES.md`](docs/JUDGES.md#criterion-map-stage-two-equal-weight) ·
 > **Bench verdicts and honesty notes:** same file, right below the map.
+> **Video guide:** [0:05](https://youtu.be/ffTMYV-NOTY?t=5) `make test-host`, 117/117 on the genuine captures · [0:16](https://youtu.be/ffTMYV-NOTY?t=16) inversion report · [0:36](https://youtu.be/ffTMYV-NOTY?t=36) AI drafter (recommendation only; the deterministic detector stays the only source of findings) · [0:48](https://youtu.be/ffTMYV-NOTY?t=48) trace authenticity · [1:02](https://youtu.be/ffTMYV-NOTY?t=62) bench verdict gate · [1:09](https://youtu.be/ffTMYV-NOTY?t=69) deadlock + swimlane · [1:23](https://youtu.be/ffTMYV-NOTY?t=83) on-target markers · [1:30](https://youtu.be/ffTMYV-NOTY?t=90) secpol enforced by the kernel.
 
 ---
 
